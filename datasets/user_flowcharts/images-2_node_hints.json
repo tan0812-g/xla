@@ -1,0 +1,17 @@
+{
+  "image": "images-2.png",
+  "size": [472, 408],
+  "description": "Approximate symbol boxes marked by hand. Use only to inspect graph extraction; this is not automatic detection.",
+  "nodes": [
+    {"id": 30, "shape": "oval", "bbox": [63, 6, 70, 35]},
+    {"id": 31, "shape": "parallelogram", "bbox": [49, 60, 110, 30]},
+    {"id": 32, "shape": "rectangle", "bbox": [53, 109, 110, 35]},
+    {"id": 33, "shape": "diamond", "bbox": [66, 155, 75, 65]},
+    {"id": 34, "shape": "parallelogram", "bbox": [189, 160, 120, 55]},
+    {"id": 35, "shape": "diamond", "bbox": [64, 233, 75, 65]},
+    {"id": 36, "shape": "parallelogram", "bbox": [199, 237, 130, 55]},
+    {"id": 37, "shape": "oval", "bbox": [374, 241, 70, 45]},
+    {"id": 38, "shape": "parallelogram", "bbox": [33, 318, 170, 55]},
+    {"id": 39, "shape": "parallelogram", "bbox": [239, 318, 170, 55]}
+  ]
+}

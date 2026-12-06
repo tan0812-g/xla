@@ -1,0 +1,75 @@
+{
+  "description": "Manual visual labels for four user-supplied flowcharts, including handwritten photos and a faint sketch. Return branches between the same two symbols collapse to one undirected pair. Labels were drawn from the visible images, not from predicted nodes.",
+  "samples": [
+    {
+      "image": "images-3.jpeg",
+      "size": [346, 578],
+      "labeled": true,
+      "nodes": [
+        {"id": 10, "shape": "rectangle", "center": [124, 62]},
+        {"id": 11, "shape": "diamond", "center": [112, 201]},
+        {"id": 12, "shape": "rectangle", "center": [278, 200]},
+        {"id": 13, "shape": "diamond", "center": [108, 380]},
+        {"id": 14, "shape": "rectangle", "center": [278, 377]},
+        {"id": 15, "shape": "rectangle", "center": [110, 520]}
+      ],
+      "edges": [[10, 11], [11, 12], [11, 13], [13, 14], [13, 15]],
+      "directed_edges": [[10, 11], [11, 12], [11, 13], [13, 14], [13, 15]]
+    },
+    {
+      "image": "images-4.jpeg",
+      "size": [449, 683],
+      "labeled": true,
+      "nodes": [
+        {"id": 20, "shape": "oval", "center": [205, 53]},
+        {"id": 21, "shape": "rectangle", "center": [221, 154]},
+        {"id": 22, "shape": "rectangle", "center": [214, 265]},
+        {"id": 23, "shape": "diamond", "center": [207, 402]},
+        {"id": 24, "shape": "parallelogram", "center": [207, 541]},
+        {"id": 25, "shape": "oval", "center": [219, 633]}
+      ],
+      "edges": [[20, 21], [21, 22], [22, 23], [23, 24], [24, 25]]
+    },
+    {
+      "image": "images-2.png",
+      "size": [472, 408],
+      "labeled": true,
+      "nodes": [
+        {"id": 30, "shape": "oval", "center": [98, 23]},
+        {"id": 31, "shape": "parallelogram", "center": [104, 75]},
+        {"id": 32, "shape": "rectangle", "center": [108, 126]},
+        {"id": 33, "shape": "diamond", "center": [103, 187]},
+        {"id": 34, "shape": "parallelogram", "center": [249, 187]},
+        {"id": 35, "shape": "diamond", "center": [101, 265]},
+        {"id": 36, "shape": "parallelogram", "center": [264, 264]},
+        {"id": 37, "shape": "oval", "center": [409, 263]},
+        {"id": 38, "shape": "parallelogram", "center": [118, 345]},
+        {"id": 39, "shape": "parallelogram", "center": [324, 345]}
+      ],
+      "edges": [[30, 31], [31, 32], [32, 33], [33, 34], [34, 37],
+                [33, 35], [35, 36], [36, 37], [35, 38], [38, 39], [39, 37]]
+    },
+    {
+      "image": "images-5.jpeg",
+      "size": [439, 455],
+      "labeled": true,
+      "nodes": [
+        {"id": 40, "shape": "oval", "center": [79, 20]},
+        {"id": 41, "shape": "rectangle", "center": [247, 25]},
+        {"id": 42, "shape": "rectangle", "center": [247, 85]},
+        {"id": 43, "shape": "parallelogram", "center": [238, 138]},
+        {"id": 44, "shape": "diamond", "center": [246, 204]},
+        {"id": 45, "shape": "oval", "center": [72, 203]},
+        {"id": 46, "shape": "oval", "center": [54, 128]},
+        {"id": 47, "shape": "rectangle", "center": [246, 283]},
+        {"id": 48, "shape": "rectangle", "center": [241, 328]},
+        {"id": 49, "shape": "rectangle", "center": [247, 379]},
+        {"id": 50, "shape": "rectangle", "center": [260, 435]}
+      ],
+      "edges": [[40, 41], [41, 42], [42, 43], [43, 44], [44, 45], [45, 46],
+                [44, 47], [47, 48], [48, 49], [49, 50], [50, 44]],
+      "directed_edges": [[40, 41], [41, 42], [42, 43], [43, 44], [44, 45], [45, 46],
+                         [44, 47], [47, 48], [48, 49], [49, 50], [50, 44]]
+    }
+  ]
+}

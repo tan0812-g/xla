@@ -1,0 +1,110 @@
+[
+  {
+    "image": "dark.png",
+    "page_rectified": true,
+    "page_corners": [
+      [
+        170,
+        140
+      ],
+      [
+        1830,
+        100
+      ],
+      [
+        1800,
+        2480
+      ],
+      [
+        130,
+        2510
+      ]
+    ],
+    "boundary_method": "edges",
+    "size": [
+      1670,
+      2380
+    ]
+  },
+  {
+    "image": "light.png",
+    "page_rectified": true,
+    "page_corners": [
+      [
+        232,
+        182
+      ],
+      [
+        1808,
+        160
+      ],
+      [
+        1869,
+        2437
+      ],
+      [
+        172,
+        2498
+      ]
+    ],
+    "boundary_method": "brightness",
+    "size": [
+      1698,
+      2317
+    ]
+  },
+  {
+    "image": "shadow.png",
+    "page_rectified": true,
+    "page_corners": [
+      [
+        130,
+        180
+      ],
+      [
+        1839,
+        90
+      ],
+      [
+        1760,
+        2490
+      ],
+      [
+        180,
+        2440
+      ]
+    ],
+    "boundary_method": "edges",
+    "size": [
+      1711,
+      2401
+    ]
+  },
+  {
+    "image": "blur_noise.png",
+    "page_rectified": true,
+    "page_corners": [
+      [
+        201,
+        110
+      ],
+      [
+        1800,
+        181
+      ],
+      [
+        1839,
+        2460
+      ],
+      [
+        150,
+        2519
+      ]
+    ],
+    "boundary_method": "edges",
+    "size": [
+      1690,
+      2410
+    ]
+  }
+]

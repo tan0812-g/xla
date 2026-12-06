@@ -1,0 +1,15 @@
+{
+  "description": "Đối chiếu thủ công các đường nối nhìn thấy trên anht9.jpg sau lần chạy tự động đầu.",
+  "remove_edges": [
+    ["n5", "n8"],
+    ["n6", "n7"],
+    ["n7", "n10"],
+    ["n10", "n12"]
+  ],
+  "add_edges": [
+    ["n5", "n11"],
+    ["n6", "n11"],
+    ["n7", "n8"]
+  ],
+  "uncertainty": "Các đường gặp nhau tại điểm không có khung được gộp theo hướng mũi tên nhìn thấy; nhãn chữ viết tay không được giải mã tự động."
+}

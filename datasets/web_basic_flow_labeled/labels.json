@@ -1,0 +1,66 @@
+{
+  "description": "Manually inspected basic flowchart from Wikimedia Commons; four visible symbols. Undirected graph collapses the return loop between Process and Question into one edge.",
+  "source": "https://commons.wikimedia.org/wiki/File:BasicFlowDiagram.png",
+  "samples": [
+    {
+      "image": "basic_flow_diagram.png",
+      "size": [
+        219,
+        343
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            82,
+            32
+          ],
+          "label": "Start"
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            82,
+            122
+          ],
+          "label": "Process"
+        },
+        {
+          "id": 2,
+          "shape": "diamond",
+          "center": [
+            83,
+            211
+          ],
+          "label": "Question?"
+        },
+        {
+          "id": 3,
+          "shape": "oval",
+          "center": [
+            82,
+            302
+          ],
+          "label": "Stop"
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    }
+  ]
+}

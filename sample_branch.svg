@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700">
+ <rect width="900" height="700" fill="white"/>
+ <g fill="white" stroke="#111" stroke-width="5">
+  <ellipse cx="450" cy="75" rx="120" ry="45"/>
+  <path d="M450 120V190 M438 174L450 190L462 174" fill="none"/>
+  <path d="M270 190H630 M270 190V250 M630 190V250" fill="none"/>
+  <path d="M258 234L270 250L282 234 M618 234L630 250L642 234" fill="none"/>
+  <rect x="155" y="255" width="230" height="90"/>
+  <rect x="515" y="255" width="230" height="90"/>
+  <path d="M270 345V415 M258 399L270 415L282 399 M630 345V415 M618 399L630 415L642 399" fill="none"/>
+  <ellipse cx="270" cy="470" rx="120" ry="50"/>
+  <ellipse cx="630" cy="470" rx="120" ry="50"/>
+ </g>
+ <g font-family="Arial,sans-serif" font-size="24" text-anchor="middle" fill="#111">
+  <text x="450" y="83">BAT DAU</text><text x="270" y="310">NHANH A</text>
+  <text x="630" y="310">NHANH B</text><text x="270" y="479">KET THUC A</text>
+  <text x="630" y="479">KET THUC B</text>
+ </g>
+</svg>

@@ -1,0 +1,238 @@
+{
+  "description": "ER photo label draft initialized from automatic detection. Review and correct every node and edge, then mark labeled=true using the annotation tool.",
+  "samples": [
+    {
+      "image": "IMG_3259_page.jpg",
+      "size": [
+        900,
+        1400
+      ],
+      "labeled": false,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            715,
+            198
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "oval",
+          "center": [
+            595,
+            203
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "unknown",
+          "center": [
+            807,
+            268
+          ]
+        },
+        {
+          "id": 3,
+          "shape": "oval",
+          "center": [
+            146,
+            344
+          ]
+        },
+        {
+          "id": 4,
+          "shape": "oval",
+          "center": [
+            634,
+            347
+          ]
+        },
+        {
+          "id": 5,
+          "shape": "unknown",
+          "center": [
+            610,
+            351
+          ]
+        },
+        {
+          "id": 6,
+          "shape": "diamond",
+          "center": [
+            396,
+            372
+          ]
+        },
+        {
+          "id": 7,
+          "shape": "oval",
+          "center": [
+            805,
+            373
+          ]
+        },
+        {
+          "id": 8,
+          "shape": "oval",
+          "center": [
+            636,
+            427
+          ]
+        },
+        {
+          "id": 9,
+          "shape": "oval",
+          "center": [
+            824,
+            443
+          ]
+        },
+        {
+          "id": 10,
+          "shape": "rectangle",
+          "center": [
+            124,
+            468
+          ]
+        },
+        {
+          "id": 11,
+          "shape": "oval",
+          "center": [
+            665,
+            491
+          ]
+        },
+        {
+          "id": 12,
+          "shape": "unknown",
+          "center": [
+            383,
+            499
+          ]
+        },
+        {
+          "id": 13,
+          "shape": "unknown",
+          "center": [
+            404,
+            618
+          ]
+        },
+        {
+          "id": 14,
+          "shape": "diamond",
+          "center": [
+            644,
+            685
+          ]
+        },
+        {
+          "id": 15,
+          "shape": "oval",
+          "center": [
+            125,
+            753
+          ]
+        },
+        {
+          "id": 16,
+          "shape": "oval",
+          "center": [
+            602,
+            836
+          ]
+        },
+        {
+          "id": 17,
+          "shape": "oval",
+          "center": [
+            590,
+            970
+          ]
+        }
+      ],
+      "edges": [
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "draft_from": "results/phone_IMG_3259_er_v3/result.json"
+    }
+  ]
+}

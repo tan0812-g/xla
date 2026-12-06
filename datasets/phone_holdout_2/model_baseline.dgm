@@ -1,0 +1,21 @@
+diagram activity
+node n1 initial @194,298,237,360
+node n2 action @269,308,322,359
+node n3 decision @335,302,368,362
+node n4 final @284,400,308,423
+node n5 terminal @369,205,408,260
+node n6 action @391,301,434,357
+node n7 decision @464,301,500,351
+node n8 action @537,295,590,349
+node n9 action @464,210,503,261
+node n10 final @541,222,560,245
+edge n1 n2
+edge n2 n3
+edge n3 n4
+edge n3 n5
+edge n3 n6
+edge n6 n7
+edge n7 n8
+edge n7 n9
+edge n8 n9
+edge n9 n10

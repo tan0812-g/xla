@@ -1,0 +1,267 @@
+{
+  "description": "Draft labels generated from program output for manual correction. All labeled=false; not valid ground truth.",
+  "samples": [
+    {
+      "image": "flowchart_example.png",
+      "size": [
+        595,
+        842
+      ],
+      "labeled": false,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            333,
+            73
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            334,
+            193
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "rectangle",
+          "center": [
+            334,
+            293
+          ]
+        },
+        {
+          "id": 3,
+          "shape": "rectangle",
+          "center": [
+            333,
+            394
+          ]
+        },
+        {
+          "id": 4,
+          "shape": "rectangle",
+          "center": [
+            332,
+            494
+          ]
+        },
+        {
+          "id": 5,
+          "shape": "rectangle",
+          "center": [
+            156,
+            617
+          ]
+        },
+        {
+          "id": 6,
+          "shape": "diamond",
+          "center": [
+            331,
+            617
+          ]
+        },
+        {
+          "id": 7,
+          "shape": "oval",
+          "center": [
+            564,
+            617
+          ]
+        },
+        {
+          "id": 8,
+          "shape": "unknown",
+          "center": [
+            563,
+            716
+          ]
+        },
+        {
+          "id": 9,
+          "shape": "diamond",
+          "center": [
+            334,
+            759
+          ]
+        },
+        {
+          "id": 10,
+          "shape": "unknown",
+          "center": [
+            575,
+            816
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          9
+        ]
+      ],
+      "draft_from": "results/web_flowchart_palette_v1/result.json"
+    },
+    {
+      "image": "flowchart_procedural.png",
+      "size": [
+        1876,
+        1863
+      ],
+      "labeled": false,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "rectangle",
+          "center": [
+            1110,
+            1158
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            1252,
+            1158
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "rectangle",
+          "center": [
+            1394,
+            1158
+          ]
+        }
+      ],
+      "edges": [],
+      "draft_from": "results/web_flowchart_procedural/result.json"
+    },
+    {
+      "image": "graph_example.png",
+      "size": [
+        211,
+        173
+      ],
+      "labeled": false,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            124,
+            23
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "unknown",
+          "center": [
+            114,
+            60
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            106,
+            98
+          ]
+        },
+        {
+          "id": 3,
+          "shape": "oval",
+          "center": [
+            32,
+            120
+          ]
+        },
+        {
+          "id": 4,
+          "shape": "oval",
+          "center": [
+            162,
+            150
+          ]
+        },
+        {
+          "id": 5,
+          "shape": "oval",
+          "center": [
+            197,
+            150
+          ]
+        }
+      ],
+      "edges": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "draft_from": "results/web_graph_example/result.json"
+    },
+    {
+      "image": "basic_flow_diagram.png",
+      "size": [
+        219,
+        343
+      ],
+      "labeled": false,
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "image": "factorial_flowchart.png",
+      "size": [
+        190,
+        414
+      ],
+      "labeled": false,
+      "nodes": [],
+      "edges": []
+    }
+  ]
+}

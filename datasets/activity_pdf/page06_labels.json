@@ -1,0 +1,22 @@
+{
+  "description": "Assistant-inspected labels for PDF page 6 (UC01.01 registration). Ten UML symbols and nine undirected connections. This page is development data, not independent validation.",
+  "samples": [
+    {
+      "image": "page_06.png", "size": [1604, 2200], "labeled": true,
+      "nodes": [
+        {"id": 0, "shape": "start", "center": [320, 200]},
+        {"id": 1, "shape": "rectangle", "center": [320, 384]},
+        {"id": 2, "shape": "rectangle", "center": [320, 567]},
+        {"id": 3, "shape": "rectangle", "center": [939, 750]},
+        {"id": 4, "shape": "diamond", "center": [939, 933]},
+        {"id": 5, "shape": "rectangle", "center": [1340, 934]},
+        {"id": 6, "shape": "end", "center": [1341, 1117]},
+        {"id": 7, "shape": "rectangle", "center": [939, 1300]},
+        {"id": 8, "shape": "rectangle", "center": [939, 1484]},
+        {"id": 9, "shape": "end", "center": [940, 1667]}
+      ],
+      "edges": [[0,1],[1,2],[2,3],[3,4],[4,5],[4,7],[5,6],[7,8],[8,9]],
+      "directed_edges": [[0,1],[1,2],[2,3],[3,4],[4,5],[4,7],[5,6],[7,8],[8,9]]
+    }
+  ]
+}

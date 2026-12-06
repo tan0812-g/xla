@@ -1,0 +1,1248 @@
+{
+  "description": "Procedurally generated linear diagrams with geometry-derived labels. New synthetic cases, not real photographs or a real-world accuracy estimate.",
+  "seed": 2026,
+  "samples": [
+    {
+      "image": "400_down_vertical.png",
+      "size": [
+        400,
+        600
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            182,
+            96
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            182,
+            300
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            182,
+            504
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "directed_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "image": "400_down_horizontal.png",
+      "size": [
+        600,
+        400
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            503,
+            198
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            299,
+            198
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            95,
+            198
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "directed_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "image": "400_up_vertical.png",
+      "size": [
+        400,
+        600
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            191,
+            96
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            191,
+            300
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            191,
+            504
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "directed_edges": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "image": "400_up_horizontal.png",
+      "size": [
+        600,
+        400
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            503,
+            222
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            299,
+            222
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            95,
+            222
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "directed_edges": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "image": "400_mixed_vertical.png",
+      "size": [
+        400,
+        600
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            208,
+            96
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            208,
+            300
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            208,
+            504
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "directed_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "image": "400_mixed_horizontal.png",
+      "size": [
+        600,
+        400
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            503,
+            226
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            299,
+            226
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            95,
+            226
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "directed_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "image": "400_none_vertical.png",
+      "size": [
+        400,
+        600
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            207,
+            96
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            207,
+            300
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            207,
+            504
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "directed_edges": []
+    },
+    {
+      "image": "400_none_horizontal.png",
+      "size": [
+        600,
+        400
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            503,
+            200
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            299,
+            200
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            95,
+            200
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "directed_edges": []
+    },
+    {
+      "image": "600_down_vertical.png",
+      "size": [
+        600,
+        900
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            295,
+            144
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            295,
+            450
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            295,
+            756
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "directed_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "image": "600_down_horizontal.png",
+      "size": [
+        900,
+        600
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            755,
+            281
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            449,
+            281
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            143,
+            281
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "directed_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "image": "600_up_vertical.png",
+      "size": [
+        600,
+        900
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            302,
+            144
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            302,
+            450
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            302,
+            756
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "directed_edges": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "image": "600_up_horizontal.png",
+      "size": [
+        900,
+        600
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            755,
+            313
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            449,
+            313
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            143,
+            313
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "directed_edges": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "image": "600_mixed_vertical.png",
+      "size": [
+        600,
+        900
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            295,
+            144
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            295,
+            450
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            295,
+            756
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "directed_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "image": "600_mixed_horizontal.png",
+      "size": [
+        900,
+        600
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            755,
+            274
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            449,
+            274
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            143,
+            274
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "directed_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "image": "600_none_vertical.png",
+      "size": [
+        600,
+        900
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            294,
+            144
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            294,
+            450
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            294,
+            756
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "directed_edges": []
+    },
+    {
+      "image": "600_none_horizontal.png",
+      "size": [
+        900,
+        600
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            755,
+            275
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            449,
+            275
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            143,
+            275
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "directed_edges": []
+    },
+    {
+      "image": "800_down_vertical.png",
+      "size": [
+        800,
+        1200
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            433,
+            192
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            433,
+            600
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            433,
+            1008
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "directed_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "image": "800_down_horizontal.png",
+      "size": [
+        1200,
+        800
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            1007,
+            382
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            599,
+            382
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            191,
+            382
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "directed_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "image": "800_up_vertical.png",
+      "size": [
+        800,
+        1200
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            407,
+            192
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            407,
+            600
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            407,
+            1008
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "directed_edges": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "image": "800_up_horizontal.png",
+      "size": [
+        1200,
+        800
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            1007,
+            444
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            599,
+            444
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            191,
+            444
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "directed_edges": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "image": "800_mixed_vertical.png",
+      "size": [
+        800,
+        1200
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            421,
+            192
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            421,
+            600
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            421,
+            1008
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "directed_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "image": "800_mixed_horizontal.png",
+      "size": [
+        1200,
+        800
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            1007,
+            373
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            599,
+            373
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            191,
+            373
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "directed_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "image": "800_none_vertical.png",
+      "size": [
+        800,
+        1200
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            369,
+            192
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            369,
+            600
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            369,
+            1008
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "directed_edges": []
+    },
+    {
+      "image": "800_none_horizontal.png",
+      "size": [
+        1200,
+        800
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            1007,
+            408
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            599,
+            408
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            191,
+            408
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "directed_edges": []
+    }
+  ]
+}

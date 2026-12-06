@@ -1,0 +1,157 @@
+{
+  "description": "Manually inspected factorial flowchart from Wikimedia Commons. Eight symbols and eight undirected edges; input/output are parallelograms. This image has been used to develop the algorithm.",
+  "source": "https://commons.wikimedia.org/wiki/File:Flowchart_example.png",
+  "samples": [
+    {
+      "image": "factorial_flowchart.png",
+      "size": [
+        190,
+        414
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 10,
+          "shape": "oval",
+          "center": [
+            138,
+            20
+          ],
+          "label": "Start"
+        },
+        {
+          "id": 11,
+          "shape": "parallelogram",
+          "center": [
+            142,
+            70
+          ],
+          "label": "Read N (parallelogram)"
+        },
+        {
+          "id": 12,
+          "shape": "rectangle",
+          "center": [
+            142,
+            134
+          ],
+          "label": "M=1; F=1"
+        },
+        {
+          "id": 13,
+          "shape": "rectangle",
+          "center": [
+            142,
+            220
+          ],
+          "label": "F=F*M"
+        },
+        {
+          "id": 14,
+          "shape": "diamond",
+          "center": [
+            138,
+            282
+          ],
+          "label": "M==N?"
+        },
+        {
+          "id": 15,
+          "shape": "rectangle",
+          "center": [
+            44,
+            283
+          ],
+          "label": "M=M+1"
+        },
+        {
+          "id": 16,
+          "shape": "parallelogram",
+          "center": [
+            142,
+            343
+          ],
+          "label": "Print F (parallelogram)"
+        },
+        {
+          "id": 17,
+          "shape": "oval",
+          "center": [
+            138,
+            392
+          ],
+          "label": "End"
+        }
+      ],
+      "edges": [
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          13
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "annotation_note": "Corrected after visual reinspection: removed the large false oval produced by the loop wire; retained 8 actual symbols and 8 undirected edges. Centers placed at visual shape centers. Arrow directions manually read from arrowheads; decision branch labels: no -> increment, yes -> print.",
+      "directed_edges": [
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          13
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          16,
+          17
+        ]
+      ]
+    }
+  ]
+}

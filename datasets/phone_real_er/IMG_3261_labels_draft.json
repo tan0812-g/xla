@@ -1,0 +1,377 @@
+{
+  "description": "Bản nhãn nháp do quan sát ảnh IMG_3261 sau xoay/cắt. Chưa xác nhận các oval nhỏ, nét nối và cạnh; không dùng để công bố độ chính xác. Tọa độ là trên ảnh gốc.",
+  "samples": [
+    {
+      "image": "IMG_3261.jpg",
+      "size": [
+        1192,
+        1590
+      ],
+      "labeled": false,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "rectangle",
+          "center": [
+            541,
+            228
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            619,
+            727
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "rectangle",
+          "center": [
+            647,
+            1014
+          ]
+        },
+        {
+          "id": 3,
+          "shape": "rectangle",
+          "center": [
+            663,
+            1313
+          ]
+        },
+        {
+          "id": 4,
+          "shape": "rectangle",
+          "center": [
+            383,
+            725
+          ]
+        },
+        {
+          "id": 5,
+          "shape": "diamond",
+          "center": [
+            562,
+            473
+          ]
+        },
+        {
+          "id": 6,
+          "shape": "diamond",
+          "center": [
+            651,
+            1195
+          ]
+        },
+        {
+          "id": 7,
+          "shape": "diamond",
+          "center": [
+            396,
+            940
+          ]
+        },
+        {
+          "id": 8,
+          "shape": "oval",
+          "center": [
+            611,
+            95
+          ]
+        },
+        {
+          "id": 9,
+          "shape": "oval",
+          "center": [
+            623,
+            260
+          ]
+        },
+        {
+          "id": 10,
+          "shape": "oval",
+          "center": [
+            520,
+            111
+          ]
+        },
+        {
+          "id": 11,
+          "shape": "oval",
+          "center": [
+            478,
+            240
+          ]
+        },
+        {
+          "id": 12,
+          "shape": "oval",
+          "center": [
+            684,
+            568
+          ]
+        },
+        {
+          "id": 13,
+          "shape": "oval",
+          "center": [
+            720,
+            683
+          ]
+        },
+        {
+          "id": 14,
+          "shape": "oval",
+          "center": [
+            729,
+            818
+          ]
+        },
+        {
+          "id": 15,
+          "shape": "oval",
+          "center": [
+            485,
+            644
+          ]
+        },
+        {
+          "id": 16,
+          "shape": "oval",
+          "center": [
+            493,
+            745
+          ]
+        },
+        {
+          "id": 17,
+          "shape": "oval",
+          "center": [
+            491,
+            835
+          ]
+        },
+        {
+          "id": 18,
+          "shape": "oval",
+          "center": [
+            739,
+            943
+          ]
+        },
+        {
+          "id": 19,
+          "shape": "oval",
+          "center": [
+            748,
+            1035
+          ]
+        },
+        {
+          "id": 20,
+          "shape": "oval",
+          "center": [
+            733,
+            1102
+          ]
+        },
+        {
+          "id": 21,
+          "shape": "oval",
+          "center": [
+            555,
+            982
+          ]
+        },
+        {
+          "id": 22,
+          "shape": "oval",
+          "center": [
+            547,
+            1085
+          ]
+        },
+        {
+          "id": 23,
+          "shape": "oval",
+          "center": [
+            745,
+            1241
+          ]
+        },
+        {
+          "id": 24,
+          "shape": "oval",
+          "center": [
+            752,
+            1307
+          ]
+        },
+        {
+          "id": 25,
+          "shape": "oval",
+          "center": [
+            589,
+            1326
+          ]
+        },
+        {
+          "id": 26,
+          "shape": "oval",
+          "center": [
+            421,
+            616
+          ]
+        },
+        {
+          "id": 27,
+          "shape": "oval",
+          "center": [
+            359,
+            564
+          ]
+        },
+        {
+          "id": 28,
+          "shape": "oval",
+          "center": [
+            255,
+            617
+          ]
+        },
+        {
+          "id": 29,
+          "shape": "oval",
+          "center": [
+            255,
+            795
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          14
+        ],
+        [
+          1,
+          15
+        ],
+        [
+          1,
+          16
+        ],
+        [
+          1,
+          17
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          2,
+          19
+        ],
+        [
+          2,
+          20
+        ],
+        [
+          2,
+          21
+        ],
+        [
+          2,
+          22
+        ],
+        [
+          3,
+          23
+        ],
+        [
+          3,
+          24
+        ],
+        [
+          3,
+          25
+        ],
+        [
+          4,
+          26
+        ],
+        [
+          4,
+          27
+        ],
+        [
+          4,
+          28
+        ],
+        [
+          4,
+          29
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "review_needed": [
+        "Các oval 8, 16, 17, 21 và đường nối của chúng bị chồng nét hoặc chạm mép",
+        "Xác nhận cạnh trực tiếp 1-2 và vai trò các oval 23-25"
+      ]
+    }
+  ]
+}

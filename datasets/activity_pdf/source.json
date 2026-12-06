@@ -1,0 +1,78 @@
+{
+  "note" : "Rasterized PDF pages. No recognition labels inferred from PDF text.",
+  "pages" : [
+    {
+      "height" : 2200,
+      "image" : "page_01.png",
+      "page" : 1,
+      "width" : 1878
+    },
+    {
+      "height" : 2200,
+      "image" : "page_02.png",
+      "page" : 2,
+      "width" : 1922
+    },
+    {
+      "height" : 2132,
+      "image" : "page_03.png",
+      "page" : 3,
+      "width" : 2200
+    },
+    {
+      "height" : 2200,
+      "image" : "page_04.png",
+      "page" : 4,
+      "width" : 1765
+    },
+    {
+      "height" : 2200,
+      "image" : "page_05.png",
+      "page" : 5,
+      "width" : 1664
+    },
+    {
+      "height" : 2200,
+      "image" : "page_06.png",
+      "page" : 6,
+      "width" : 1604
+    },
+    {
+      "height" : 2200,
+      "image" : "page_07.png",
+      "page" : 7,
+      "width" : 1604
+    },
+    {
+      "height" : 2200,
+      "image" : "page_08.png",
+      "page" : 8,
+      "width" : 1604
+    },
+    {
+      "height" : 2200,
+      "image" : "page_09.png",
+      "page" : 9,
+      "width" : 1604
+    },
+    {
+      "height" : 2200,
+      "image" : "page_10.png",
+      "page" : 10,
+      "width" : 1604
+    },
+    {
+      "height" : 2200,
+      "image" : "page_11.png",
+      "page" : 11,
+      "width" : 1604
+    },
+    {
+      "height" : 2200,
+      "image" : "page_12.png",
+      "page" : 12,
+      "width" : 1604
+    }
+  ],
+  "source" : "\/Users\/nguyenmanhtan\/Downloads\/Bieu_do_hoat_dong_12_chuc_nang_chinh.pdf"
+}

@@ -1,0 +1,69 @@
+{
+  "description": "Manual graph labels from Wikimedia Commons. Four ellipse vertices, three unique node pairs, five individual edges including a parallel pair and a self-loop. This image was used during development.",
+  "source": "https://commons.wikimedia.org/wiki/File:Graph_example.svg",
+  "samples": [
+    {
+      "image": "graph_example.png",
+      "size": [
+        211,
+        173
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 10,
+          "shape": "oval",
+          "center": [
+            124,
+            23
+          ]
+        },
+        {
+          "id": 11,
+          "shape": "oval",
+          "center": [
+            106,
+            98
+          ]
+        },
+        {
+          "id": 12,
+          "shape": "oval",
+          "center": [
+            32,
+            120
+          ]
+        },
+        {
+          "id": 13,
+          "shape": "oval",
+          "center": [
+            162,
+            150
+          ]
+        }
+      ],
+      "edges": [
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          11,
+          13
+        ]
+      ],
+      "edge_instances": [
+        [10, 11],
+        [10, 11],
+        [11, 12],
+        [11, 13],
+        [13, 13]
+      ]
+    }
+  ]
+}

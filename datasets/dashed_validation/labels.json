@@ -1,0 +1,73 @@
+{
+  "description": "Synthetic dashed-outline chart with independent geometry labels.",
+  "samples": [
+    {
+      "image": "flowchart.png",
+      "size": [
+        420,
+        420
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 10,
+          "shape": "oval",
+          "center": [
+            210,
+            40
+          ]
+        },
+        {
+          "id": 11,
+          "shape": "rectangle",
+          "center": [
+            210,
+            130
+          ]
+        },
+        {
+          "id": 12,
+          "shape": "diamond",
+          "center": [
+            210,
+            235
+          ]
+        },
+        {
+          "id": 13,
+          "shape": "rectangle",
+          "center": [
+            90,
+            350
+          ]
+        },
+        {
+          "id": 14,
+          "shape": "rectangle",
+          "center": [
+            330,
+            350
+          ]
+        }
+      ],
+      "edges": [
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          12,
+          14
+        ]
+      ]
+    }
+  ]
+}

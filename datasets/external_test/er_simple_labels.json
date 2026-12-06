@@ -1,0 +1,26 @@
+{
+  "description": "Manually checked ER diagram from Wikimedia Commons, first tested before any algorithm changes for this image. Two entities, one relationship, five attributes, seven undirected links.",
+  "source": "https://commons.wikimedia.org/wiki/File:Diagrama_Entidade_Relacionamento.png",
+  "samples": [
+    {
+      "image": "er_simple_cc0.png",
+      "size": [631, 181],
+      "labeled": true,
+      "nodes": [
+        {"id": 10, "shape": "rectangle", "center": [160, 150]},
+        {"id": 11, "shape": "rectangle", "center": [520, 150]},
+        {"id": 12, "shape": "diamond", "center": [350, 150]},
+        {"id": 13, "shape": "oval", "center": [50, 70]},
+        {"id": 14, "shape": "oval", "center": [160, 20]},
+        {"id": 15, "shape": "oval", "center": [260, 70]},
+        {"id": 16, "shape": "oval", "center": [460, 70]},
+        {"id": 17, "shape": "oval", "center": [580, 70]}
+      ],
+      "edges": [
+        [10, 12], [12, 11],
+        [10, 13], [10, 14], [10, 15],
+        [11, 16], [11, 17]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+
+diagram activity dir=TB
+node n1 initial "START" @327,227,444,269
+node n2 action "Input email" @344,285,469,321
+node n3 decision @382,326,437,360
+node n4 action "take email" @470,354,538,384
+node n5 action "Direct" @299,394,378,428
+node n6 action "Send verification code" @471,394,583,423
+node n7 merge @365,480,422,507
+node n8 action "Direct verification" @471,426,597,456
+node n9 final "START" @420,488,497,520
+edge n1 n2
+edge n2 n3
+edge n3 n4 "Yes"
+edge n3 n5 "No"
+edge n4 n6
+edge n5 n7
+edge n6 n8
+edge n7 n9
+edge n8 n7

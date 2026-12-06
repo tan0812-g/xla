@@ -1,0 +1,9 @@
+{
+  "description": "Four synthetic development samples, not an independent test set. Branch sample regenerated with generate_branch_sample.py to correct malformed arrowheads; old PNG/SVG archived in results/sample_before_arrow_fix. Geometry centers and graph labels unchanged; rendering and text differ. Centers in original image pixels. Edges are undirected; directed_edges list verified arrow directions.",
+  "samples": [
+    {"image":"sodo.png","size":[1800,1120],"nodes":[{"id":0,"shape":"oval","center":[900,180]},{"id":1,"shape":"rectangle","center":[900,550]},{"id":2,"shape":"oval","center":[900,900]}],"edges":[[0,1],[1,2]],"directed_edges":[[0,1],[1,2]]},
+    {"image":"sample_branch.png","size":[1800,1400],"nodes":[{"id":0,"shape":"oval","center":[900,150]},{"id":1,"shape":"rectangle","center":[540,600]},{"id":2,"shape":"rectangle","center":[1260,600]},{"id":3,"shape":"oval","center":[540,940]},{"id":4,"shape":"oval","center":[1260,940]}],"edges":[[0,1],[0,2],[1,3],[2,4]],"directed_edges":[[0,1],[0,2],[1,3],[2,4]]},
+    {"image":"sample_decision.png","size":[900,800],"nodes":[{"id":0,"shape":"oval","center":[450,80]},{"id":1,"shape":"diamond","center":[450,300]},{"id":2,"shape":"oval","center":[200,650]},{"id":3,"shape":"oval","center":[700,650]}],"edges":[[0,1],[1,2],[1,3]],"directed_edges":[[0,1],[1,2],[1,3]]},
+    {"image":"sample_disconnected.png","size":[900,600],"nodes":[{"id":0,"shape":"oval","center":[230,270]},{"id":1,"shape":"oval","center":[650,270]}],"edges":[],"directed_edges":[]}
+  ]
+}

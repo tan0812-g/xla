@@ -1,0 +1,42 @@
+{
+  "description": "Two handwritten flowcharts supplied earlier by the user. Both were labeled before first evaluation. Lamp remains an independent check; loop was subsequently used to refine shape classification and is now development data. Source URLs and licenses are unknown; local course evaluation only. The ans output symbol in loop_flowchart is ambiguously rounded and labeled approximately oval.",
+  "samples": [
+    {
+      "image": "lamp_flowchart.jpeg",
+      "size": [346, 578],
+      "labeled": true,
+      "nodes": [
+        {"id": 0, "shape": "rectangle", "center": [124, 61]},
+        {"id": 1, "shape": "diamond", "center": [113, 201]},
+        {"id": 2, "shape": "rectangle", "center": [279, 201]},
+        {"id": 3, "shape": "diamond", "center": [108, 380]},
+        {"id": 4, "shape": "rectangle", "center": [279, 377]},
+        {"id": 5, "shape": "rectangle", "center": [111, 521]}
+      ],
+      "edges": [[0, 1], [1, 2], [1, 3], [3, 4], [3, 5]],
+      "directed_edges": [[0, 1], [1, 2], [1, 3], [3, 4], [3, 5]]
+    },
+    {
+      "image": "loop_flowchart.jpeg",
+      "size": [439, 455],
+      "labeled": true,
+      "nodes": [
+        {"id": 0, "shape": "oval", "center": [78, 21]},
+        {"id": 1, "shape": "rectangle", "center": [248, 23]},
+        {"id": 2, "shape": "rectangle", "center": [249, 85]},
+        {"id": 3, "shape": "parallelogram", "center": [239, 137]},
+        {"id": 4, "shape": "diamond", "center": [250, 201]},
+        {"id": 5, "shape": "oval", "center": [76, 204]},
+        {"id": 6, "shape": "oval", "center": [55, 128]},
+        {"id": 7, "shape": "rectangle", "center": [246, 283]},
+        {"id": 8, "shape": "rectangle", "center": [244, 328]},
+        {"id": 9, "shape": "rectangle", "center": [246, 380]},
+        {"id": 10, "shape": "rectangle", "center": [258, 435]}
+      ],
+      "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6],
+                [4, 7], [7, 8], [8, 9], [9, 10], [10, 4]],
+      "directed_edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6],
+                         [4, 7], [7, 8], [8, 9], [9, 10], [10, 4]]
+    }
+  ]
+}

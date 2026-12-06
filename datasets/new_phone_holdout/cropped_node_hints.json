@@ -1,0 +1,90 @@
+{
+  "image": "cropped.png",
+  "size": [
+    700,
+    850
+  ],
+  "description": "Manual boxes to diagnose connection tracing, not automatic recognition.",
+  "nodes": [
+    {
+      "id": 0,
+      "shape": "oval",
+      "bbox": [
+        125,
+        55,
+        235,
+        115
+      ]
+    },
+    {
+      "id": 1,
+      "shape": "rectangle",
+      "bbox": [
+        155,
+        190,
+        240,
+        105
+      ]
+    },
+    {
+      "id": 2,
+      "shape": "diamond",
+      "bbox": [
+        220,
+        325,
+        120,
+        65
+      ]
+    },
+    {
+      "id": 3,
+      "shape": "parallelogram",
+      "bbox": [
+        70,
+        470,
+        165,
+        100
+      ]
+    },
+    {
+      "id": 4,
+      "shape": "rectangle",
+      "bbox": [
+        405,
+        375,
+        140,
+        95
+      ]
+    },
+    {
+      "id": 5,
+      "shape": "rectangle",
+      "bbox": [
+        405,
+        470,
+        230,
+        85
+      ]
+    },
+    {
+      "id": 6,
+      "shape": "rectangle",
+      "bbox": [
+        400,
+        550,
+        250,
+        100
+      ]
+    },
+    {
+      "id": 7,
+      "shape": "oval",
+      "bbox": [
+        295,
+        705,
+        165,
+        100
+      ]
+    }
+  ]
+}

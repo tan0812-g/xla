@@ -1,0 +1,125 @@
+{
+  "description": "Independent images. Mark labeled=true only after filling all nodes and undirected edges.",
+  "samples": [
+    {
+      "image": "page_01.png",
+      "size": [
+        1878,
+        2200
+      ],
+      "labeled": false,
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "image": "page_02.png",
+      "size": [
+        1922,
+        2200
+      ],
+      "labeled": false,
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "image": "page_03.png",
+      "size": [
+        2200,
+        2132
+      ],
+      "labeled": false,
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "image": "page_04.png",
+      "size": [
+        1765,
+        2200
+      ],
+      "labeled": false,
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "image": "page_05.png",
+      "size": [
+        1664,
+        2200
+      ],
+      "labeled": false,
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "image": "page_06.png",
+      "size": [
+        1604,
+        2200
+      ],
+      "labeled": false,
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "image": "page_07.png",
+      "size": [
+        1604,
+        2200
+      ],
+      "labeled": false,
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "image": "page_08.png",
+      "size": [
+        1604,
+        2200
+      ],
+      "labeled": false,
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "image": "page_09.png",
+      "size": [
+        1604,
+        2200
+      ],
+      "labeled": false,
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "image": "page_10.png",
+      "size": [
+        1604,
+        2200
+      ],
+      "labeled": false,
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "image": "page_11.png",
+      "size": [
+        1604,
+        2200
+      ],
+      "labeled": false,
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "image": "page_12.png",
+      "size": [
+        1604,
+        2200
+      ],
+      "labeled": false,
+      "nodes": [],
+      "edges": []
+    }
+  ]
+}

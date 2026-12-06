@@ -1,0 +1,119 @@
+[
+  {
+    "image": "clear.png",
+    "page_rectified": true,
+    "page_corners": [
+      [
+        105,
+        115
+      ],
+      [
+        650,
+        95
+      ],
+      [
+        665,
+        655
+      ],
+      [
+        90,
+        665
+      ]
+    ],
+    "boundary_method": "edges",
+    "lighting_corrected": true,
+    "background_spread": 16.0,
+    "page_size_before_resize": [
+      575,
+      560
+    ],
+    "resize_scale": [
+      1.0,
+      1.0
+    ],
+    "focus_score": 1372.4,
+    "possibly_blurred": false,
+    "size": [
+      575,
+      560
+    ]
+  },
+  {
+    "image": "shadow.png",
+    "page_rectified": true,
+    "page_corners": [
+      [
+        125,
+        100
+      ],
+      [
+        620,
+        80
+      ],
+      [
+        680,
+        650
+      ],
+      [
+        80,
+        660
+      ]
+    ],
+    "boundary_method": "edges",
+    "lighting_corrected": true,
+    "background_spread": 42.0,
+    "page_size_before_resize": [
+      600,
+      573
+    ],
+    "resize_scale": [
+      1.0,
+      1.0
+    ],
+    "focus_score": 626.6,
+    "possibly_blurred": true,
+    "size": [
+      600,
+      573
+    ]
+  },
+  {
+    "image": "ruled.png",
+    "page_rectified": true,
+    "page_corners": [
+      [
+        95,
+        105
+      ],
+      [
+        615,
+        85
+      ],
+      [
+        640,
+        645
+      ],
+      [
+        80,
+        660
+      ]
+    ],
+    "boundary_method": "edges",
+    "lighting_corrected": true,
+    "background_spread": 15.0,
+    "page_size_before_resize": [
+      560,
+      561
+    ],
+    "resize_scale": [
+      1.0,
+      1.0
+    ],
+    "focus_score": 433.3,
+    "possibly_blurred": true,
+    "size": [
+      560,
+      561
+    ]
+  }
+]

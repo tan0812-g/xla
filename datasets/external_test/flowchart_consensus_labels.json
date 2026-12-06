@@ -1,0 +1,37 @@
+{
+  "description": "Manual visual labels for Wikimedia Commons Consensus2.png. One start dot, seven rounded boxes, four decisions, and five terminal boxes. Rounded boxes are grouped with oval for this project's shape vocabulary. This image has now been used to refine the detector and is development data.",
+  "source": "https://commons.wikimedia.org/wiki/File:Consensus2.png",
+  "samples": [
+    {
+      "image": "flowchart_consensus_public_domain.png",
+      "size": [500, 517],
+      "labeled": true,
+      "nodes": [
+        {"id": 100, "shape": "start", "center": [114, 45]},
+        {"id": 101, "shape": "oval", "center": [114, 90]},
+        {"id": 102, "shape": "oval", "center": [245, 91]},
+        {"id": 103, "shape": "oval", "center": [114, 140]},
+        {"id": 104, "shape": "oval", "center": [114, 193]},
+        {"id": 105, "shape": "diamond", "center": [114, 250]},
+        {"id": 106, "shape": "diamond", "center": [245, 250]},
+        {"id": 107, "shape": "oval", "center": [245, 303]},
+        {"id": 108, "shape": "diamond", "center": [245, 357]},
+        {"id": 109, "shape": "oval", "center": [114, 385]},
+        {"id": 110, "shape": "oval", "center": [335, 385]},
+        {"id": 111, "shape": "diamond", "center": [273, 452]},
+        {"id": 112, "shape": "rectangle", "center": [28, 500]},
+        {"id": 113, "shape": "rectangle", "center": [112, 500]},
+        {"id": 114, "shape": "rectangle", "center": [220, 500]},
+        {"id": 115, "shape": "rectangle", "center": [333, 500]},
+        {"id": 116, "shape": "rectangle", "center": [448, 500]}
+      ],
+      "edges": [
+        [100, 101], [101, 103], [103, 104], [104, 105],
+        [105, 112], [105, 106], [106, 102], [102, 101],
+        [106, 107], [106, 116], [107, 108],
+        [108, 109], [108, 110], [109, 113], [110, 111],
+        [111, 114], [111, 115]
+      ]
+    }
+  ]
+}

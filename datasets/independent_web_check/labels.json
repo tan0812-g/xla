@@ -1,0 +1,18 @@
+{
+  "description": "Nhãn ghi từ ảnh gốc trước khi chạy nhận dạng. Bốn hộp màu xanh là ký hiệu; các cột chữ bên phải chỉ là chú giải. Dây vòng từ output trở lại 16 programs được tính là một cung.",
+  "samples": [
+    {
+      "image": "flowchart1.jpg",
+      "size": [1104, 785],
+      "labeled": true,
+      "nodes": [
+        {"id": 100, "shape": "rectangle", "center": [447, 131]},
+        {"id": 101, "shape": "rectangle", "center": [447, 277]},
+        {"id": 102, "shape": "rectangle", "center": [447, 415]},
+        {"id": 103, "shape": "rectangle", "center": [442, 572]}
+      ],
+      "edges": [[100, 101], [101, 102], [102, 103]],
+      "flow_edges": [[100, 101], [101, 102], [102, 101], [102, 103]]
+    }
+  ]
+}

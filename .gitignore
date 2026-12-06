@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+.vscode/
+
+# Generated recognition outputs and local model files
+results/
+*.gguf
+*.mmproj
+
+# Word reports are generated locally and may be large
+*.docx
+~$*

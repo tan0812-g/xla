@@ -1,0 +1,104 @@
+{
+  "description": "Nhãn nháp 10 ký hiệu và 13 cạnh dự kiến theo quan sát bằng mắt; các dây vòng và hướng chưa được xác nhận. Không dùng để công bố độ chính xác.",
+  "samples": [
+    {
+      "image": "flowchart.png",
+      "size": [
+        720,
+        960
+      ],
+      "labeled": false,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            415,
+            78
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            378,
+            168
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "diamond",
+          "center": [
+            376,
+            266
+          ]
+        },
+        {
+          "id": 3,
+          "shape": "diamond",
+          "center": [
+            377,
+            388
+          ]
+        },
+        {
+          "id": 4,
+          "shape": "oval",
+          "center": [
+            600,
+            372
+          ]
+        },
+        {
+          "id": 5,
+          "shape": "rectangle",
+          "center": [
+            358,
+            500
+          ]
+        },
+        {
+          "id": 6,
+          "shape": "rectangle",
+          "center": [
+            382,
+            612
+          ]
+        },
+        {
+          "id": 7,
+          "shape": "diamond",
+          "center": [
+            380,
+            724
+          ]
+        },
+        {
+          "id": 8,
+          "shape": "diamond",
+          "center": [
+            398,
+            854
+          ]
+        },
+        {
+          "id": 9,
+          "shape": "rectangle",
+          "center": [
+            172,
+            879
+          ]
+        }
+      ],
+      "edges": [
+        [0, 1], [1, 2], [2, 3], [2, 6], [3, 4], [3, 5],
+        [5, 6], [6, 7], [7, 3], [7, 8], [8, 9], [8, 6], [9, 6]
+      ],
+      "review_needed": [
+        "Gán nhãn các cạnh trực tiếp và mũi tên theo ảnh gốc.",
+        "Xác nhận điểm đến của dây vòng bên trái tại x≈170 và x≈200.",
+        "Xác nhận điểm đến của dây vòng bên phải tại x≈590; đồ thị tự động hiện chưa ghi chu trình."
+      ]
+    }
+  ]
+}

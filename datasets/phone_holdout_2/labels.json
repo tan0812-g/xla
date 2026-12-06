@@ -1,0 +1,26 @@
+{
+  "description": "Nhãn ghi bằng mắt từ ảnh gốc trước khi chạy thuật toán ngày 2026-12-06. Sơ đồ không có chữ. Dây vòng bên phải đi từ hình chữ nhật phải về hình thoi phải.",
+  "samples": [
+    {
+      "image": "anhtay4.jpg",
+      "size": [1920, 2560],
+      "labeled": true,
+      "nodes": [
+        {"id": 100, "shape": "oval", "center": [417, 844]},
+        {"id": 101, "shape": "rectangle", "center": [565, 857]},
+        {"id": 102, "shape": "diamond", "center": [672, 852]},
+        {"id": 103, "shape": "oval", "center": [746, 596]},
+        {"id": 104, "shape": "oval", "center": [572, 1050]},
+        {"id": 105, "shape": "rectangle", "center": [784, 848]},
+        {"id": 106, "shape": "diamond", "center": [927, 840]},
+        {"id": 107, "shape": "rectangle", "center": [921, 604]},
+        {"id": 108, "shape": "oval", "center": [1035, 601]},
+        {"id": 109, "shape": "rectangle", "center": [1056, 824]}
+      ],
+      "edges": [[100,101],[101,102],[102,103],[102,104],[102,105],
+                [105,106],[106,107],[107,108],[106,109]],
+      "flow_edges": [[100,101],[101,102],[102,103],[102,104],[102,105],
+                     [105,106],[106,107],[107,108],[106,109],[109,106]]
+    }
+  ]
+}

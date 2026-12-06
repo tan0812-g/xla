@@ -1,0 +1,37 @@
+{
+  "description": "Nhãn quan sát trực tiếp từ hai ảnh người dùng gửi, ghi trước khi chạy thuật toán. Ảnh 5 chỉ tính nét mực xanh đậm ở cột trái; phần hình quá nhạt xuyên giấy không tính. Điểm hợp dòng ở ảnh 6 không tính là ký hiệu.",
+  "samples": [
+    {
+      "image": "anht5.jpg", "size": [1184,2560], "labeled": true,
+      "nodes": [
+        {"id":100,"shape":"oval","center":[391,420]},
+        {"id":101,"shape":"rectangle","center":[382,576]},
+        {"id":102,"shape":"rectangle","center":[381,758]},
+        {"id":103,"shape":"diamond","center":[370,922]},
+        {"id":104,"shape":"rectangle","center":[355,1075]},
+        {"id":105,"shape":"rectangle","center":[615,1057]},
+        {"id":106,"shape":"oval","center":[339,1206]}
+      ],
+      "edges":[[100,101],[101,102],[102,103],[103,104],[103,105],[104,106],[105,106]],
+      "flow_edges":[[100,101],[101,102],[102,103],[103,104],[103,105],[104,106],[105,106]]
+    },
+    {
+      "image": "anht6.jpg", "size": [1920,2560], "labeled": true,
+      "nodes": [
+        {"id":200,"shape":"oval","center":[819,338]},
+        {"id":201,"shape":"oval","center":[791,495]},
+        {"id":202,"shape":"diamond","center":[793,690]},
+        {"id":203,"shape":"oval","center":[413,873]},
+        {"id":204,"shape":"diamond","center":[421,1030]},
+        {"id":205,"shape":"rectangle","center":[505,1150]},
+        {"id":206,"shape":"rectangle","center":[760,969]},
+        {"id":207,"shape":"rectangle","center":[960,850]},
+        {"id":208,"shape":"oval","center":[796,1283]}
+      ],
+      "edges":[[200,201],[201,202],[202,203],[203,204],[204,205],
+               [205,208],[204,208],[202,206],[206,208],[202,207],[207,208]],
+      "flow_edges":[[200,201],[201,202],[202,203],[203,204],[204,205],
+                    [205,208],[204,208],[202,206],[206,208],[202,207],[207,208]]
+    }
+  ]
+}

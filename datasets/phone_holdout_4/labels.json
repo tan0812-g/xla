@@ -1,0 +1,22 @@
+{
+  "description": "Ảnh anht7 chụp giấy bằng điện thoại; nhãn ghi bằng quan sát ảnh trước lần chạy đầu. Sáu ký hiệu: bắt đầu, quyết định, ba nhánh và kết thúc.",
+  "samples": [
+    {
+      "image": "anht7.jpg",
+      "size": [1184, 2560],
+      "labeled": true,
+      "nodes": [
+        {"id": 300, "shape": "oval", "center": [610, 472]},
+        {"id": 301, "shape": "diamond", "center": [615, 689]},
+        {"id": 302, "shape": "oval", "center": [438, 1048]},
+        {"id": 303, "shape": "rectangle", "center": [604, 1056]},
+        {"id": 304, "shape": "oval", "center": [805, 1060]},
+        {"id": 305, "shape": "oval", "center": [627, 1345]}
+      ],
+      "edges": [[300, 301], [301, 302], [301, 303], [301, 304],
+                [302, 305], [303, 305], [304, 305]],
+      "flow_edges": [[300, 301], [301, 302], [301, 303], [301, 304],
+                     [302, 305], [303, 305], [304, 305]]
+    }
+  ]
+}

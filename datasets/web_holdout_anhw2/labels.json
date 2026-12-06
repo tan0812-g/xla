@@ -1,0 +1,41 @@
+{
+  "description": "Visual labels for anhw2.webp, recorded after the initial failed run and used for development. The long bottom bus is represented as one return arc from each attached symbol to the start decision; junctions are not separate nodes.",
+  "samples": [
+    {
+      "image": "anhw2.webp",
+      "size": [1200, 776],
+      "labeled": true,
+      "nodes": [
+        {"id": 100, "shape": "oval", "center": [180, 56]},
+        {"id": 101, "shape": "diamond", "center": [178, 137]},
+        {"id": 102, "shape": "diamond", "center": [842, 137]},
+        {"id": 103, "shape": "diamond", "center": [1039, 140]},
+        {"id": 104, "shape": "rectangle", "center": [179, 226]},
+        {"id": 105, "shape": "rectangle", "center": [842, 231]},
+        {"id": 106, "shape": "rectangle", "center": [1040, 233]},
+        {"id": 107, "shape": "diamond", "center": [328, 319]},
+        {"id": 108, "shape": "diamond", "center": [474, 319]},
+        {"id": 109, "shape": "diamond", "center": [615, 319]},
+        {"id": 110, "shape": "diamond", "center": [181, 320]},
+        {"id": 111, "shape": "rectangle", "center": [329, 417]},
+        {"id": 112, "shape": "rectangle", "center": [474, 417]},
+        {"id": 113, "shape": "rectangle", "center": [615, 417]},
+        {"id": 114, "shape": "rectangle", "center": [182, 418]}
+      ],
+      "edges": [
+        [100, 101], [101, 102], [101, 104], [102, 103], [102, 105],
+        [103, 106], [104, 110], [110, 107], [110, 114], [107, 108],
+        [107, 111], [108, 109], [108, 112], [109, 113],
+        [103, 101], [105, 101], [106, 101], [109, 101],
+        [111, 101], [112, 101], [113, 101], [114, 101]
+      ],
+      "flow_edges": [
+        [100, 101], [101, 102], [101, 104], [102, 103], [102, 105],
+        [103, 106], [104, 110], [110, 107], [110, 114], [107, 108],
+        [107, 111], [108, 109], [108, 112], [109, 113],
+        [103, 101], [105, 101], [106, 101], [109, 101],
+        [111, 101], [112, 101], [113, 101], [114, 101]
+      ]
+    }
+  ]
+}

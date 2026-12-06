@@ -1,0 +1,23 @@
+{
+  "description": "Nhãn anht11.jpg ghi từ ảnh gốc trước lần chạy đầu; chấm nút, cặp nối và hướng, không chấm chữ.",
+  "samples": [
+    {
+      "image": "anht11.jpg",
+      "size": [2560, 1920],
+      "labeled": true,
+      "nodes": [
+        {"id": 1, "shape": "oval", "center": [420, 230], "label": "Start"},
+        {"id": 2, "shape": "rectangle", "center": [422, 512], "label": "Boil water"},
+        {"id": 3, "shape": "rectangle", "center": [419, 783], "label": "Add coffee"},
+        {"id": 4, "shape": "rectangle", "center": [415, 1056], "label": "Pour hot water"},
+        {"id": 5, "shape": "rectangle", "center": [1057, 1044], "label": "Stir"},
+        {"id": 6, "shape": "diamond", "center": [1061, 660], "label": "Milk?"},
+        {"id": 7, "shape": "rectangle", "center": [1758, 380], "label": "Add milk"},
+        {"id": 8, "shape": "rectangle", "center": [1756, 664], "label": "Serve"},
+        {"id": 9, "shape": "oval", "center": [2249, 660], "label": "End"}
+      ],
+      "edges": [[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[6,8],[8,9]],
+      "flow_edges": [[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[6,8],[8,9]]
+    }
+  ]
+}

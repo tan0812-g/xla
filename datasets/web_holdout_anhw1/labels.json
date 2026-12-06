@@ -1,0 +1,21 @@
+{
+  "description": "Nhãn đối chiếu ghi trước lần chạy đầu trên ảnh anhw1.webp do người dùng cung cấp. Tọa độ tâm ước lượng trực tiếp từ ảnh 690x419; chữ không dùng để ghép nút.",
+  "samples": [
+    {
+      "image": "anhw1.webp",
+      "size": [690, 419],
+      "labeled": true,
+      "nodes": [
+        {"id": 1, "shape": "rectangle", "center": [376, 30], "label": "X[]"},
+        {"id": 2, "shape": "rectangle", "center": [377, 100], "label": "i=0"},
+        {"id": 3, "shape": "diamond", "center": [377, 196], "label": "i<x.length"},
+        {"id": 4, "shape": "rectangle", "center": [167, 280], "label": "Return -1"},
+        {"id": 5, "shape": "diamond", "center": [376, 296], "label": "X[i]!=0"},
+        {"id": 6, "shape": "rectangle", "center": [539, 297], "label": "i++"},
+        {"id": 7, "shape": "rectangle", "center": [383, 385], "label": "Return i"}
+      ],
+      "edges": [[1,2], [2,3], [3,4], [3,5], [5,6], [5,7], [3,6]],
+      "flow_edges": [[1,2], [2,3], [3,4], [3,5], [5,6], [5,7], [6,3]]
+    }
+  ]
+}

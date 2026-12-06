@@ -1,0 +1,845 @@
+{
+  "description": "Synthetic branching geometry with diamond nodes and elbow connectors. Reverse cases test arrow recognition, not valid flowchart semantics. Not real-world data; labels come from drawing geometry.",
+  "samples": [
+    {
+      "image": "branch_0.6_forward_vertical.png",
+      "size": [
+        540,
+        600
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            269.8,
+            59.8
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "diamond",
+          "center": [
+            269.8,
+            209.79999999999998
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            119.8,
+            479.79999999999995
+          ]
+        },
+        {
+          "id": 3,
+          "shape": "oval",
+          "center": [
+            419.8,
+            479.79999999999995
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "directed_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "image": "branch_0.6_forward_horizontal.png",
+      "size": [
+        600,
+        540
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            539.2,
+            269.8
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "diamond",
+          "center": [
+            389.20000000000005,
+            269.8
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            119.20000000000005,
+            119.8
+          ]
+        },
+        {
+          "id": 3,
+          "shape": "oval",
+          "center": [
+            119.20000000000005,
+            419.8
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "directed_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "image": "branch_0.8_forward_vertical.png",
+      "size": [
+        720,
+        800
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            359.90000000000003,
+            79.9
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "diamond",
+          "center": [
+            359.90000000000003,
+            279.90000000000003
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            159.9,
+            639.9000000000001
+          ]
+        },
+        {
+          "id": 3,
+          "shape": "oval",
+          "center": [
+            559.9,
+            639.9000000000001
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "directed_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "image": "branch_0.8_forward_horizontal.png",
+      "size": [
+        800,
+        720
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            719.1,
+            359.90000000000003
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "diamond",
+          "center": [
+            519.0999999999999,
+            359.90000000000003
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            159.0999999999999,
+            159.9
+          ]
+        },
+        {
+          "id": 3,
+          "shape": "oval",
+          "center": [
+            159.0999999999999,
+            559.9
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "directed_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "image": "branch_1.2_forward_vertical.png",
+      "size": [
+        1080,
+        1200
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            540.1,
+            120.1
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "diamond",
+          "center": [
+            540.1,
+            420.09999999999997
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            240.1,
+            960.0999999999999
+          ]
+        },
+        {
+          "id": 3,
+          "shape": "oval",
+          "center": [
+            840.1,
+            960.0999999999999
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "directed_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "image": "branch_1.2_forward_horizontal.png",
+      "size": [
+        1200,
+        1080
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            1078.9,
+            540.1
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "diamond",
+          "center": [
+            778.9000000000001,
+            540.1
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            238.9000000000001,
+            240.1
+          ]
+        },
+        {
+          "id": 3,
+          "shape": "oval",
+          "center": [
+            238.9000000000001,
+            840.1
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "directed_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "image": "branch_0.6_reverse_vertical.png",
+      "size": [
+        540,
+        600
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            269.8,
+            59.8
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "diamond",
+          "center": [
+            269.8,
+            209.79999999999998
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            119.8,
+            479.79999999999995
+          ]
+        },
+        {
+          "id": 3,
+          "shape": "oval",
+          "center": [
+            419.8,
+            479.79999999999995
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "directed_edges": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "image": "branch_0.6_reverse_horizontal.png",
+      "size": [
+        600,
+        540
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            539.2,
+            269.8
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "diamond",
+          "center": [
+            389.20000000000005,
+            269.8
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            119.20000000000005,
+            119.8
+          ]
+        },
+        {
+          "id": 3,
+          "shape": "oval",
+          "center": [
+            119.20000000000005,
+            419.8
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "directed_edges": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "image": "branch_0.8_reverse_vertical.png",
+      "size": [
+        720,
+        800
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            359.90000000000003,
+            79.9
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "diamond",
+          "center": [
+            359.90000000000003,
+            279.90000000000003
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            159.9,
+            639.9000000000001
+          ]
+        },
+        {
+          "id": 3,
+          "shape": "oval",
+          "center": [
+            559.9,
+            639.9000000000001
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "directed_edges": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "image": "branch_0.8_reverse_horizontal.png",
+      "size": [
+        800,
+        720
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            719.1,
+            359.90000000000003
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "diamond",
+          "center": [
+            519.0999999999999,
+            359.90000000000003
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            159.0999999999999,
+            159.9
+          ]
+        },
+        {
+          "id": 3,
+          "shape": "oval",
+          "center": [
+            159.0999999999999,
+            559.9
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "directed_edges": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "image": "branch_1.2_reverse_vertical.png",
+      "size": [
+        1080,
+        1200
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            540.1,
+            120.1
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "diamond",
+          "center": [
+            540.1,
+            420.09999999999997
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            240.1,
+            960.0999999999999
+          ]
+        },
+        {
+          "id": 3,
+          "shape": "oval",
+          "center": [
+            840.1,
+            960.0999999999999
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "directed_edges": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "image": "branch_1.2_reverse_horizontal.png",
+      "size": [
+        1200,
+        1080
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "oval",
+          "center": [
+            1078.9,
+            540.1
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "diamond",
+          "center": [
+            778.9000000000001,
+            540.1
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            238.9000000000001,
+            240.1
+          ]
+        },
+        {
+          "id": 3,
+          "shape": "oval",
+          "center": [
+            238.9000000000001,
+            840.1
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "directed_edges": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    }
+  ]
+}

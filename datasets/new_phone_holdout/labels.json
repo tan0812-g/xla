@@ -1,0 +1,24 @@
+{
+  "description": "Nhãn ảnh điện thoại mới ghi theo quan sát trực tiếp trước khi xem kết quả thuật toán. Loại khối D ở nhánh trái cần xem lại nếu viền nghiêng là do cách vẽ tay.",
+  "samples": [
+    {
+      "image": "anhchup2.jpg",
+      "size": [1920, 2560],
+      "labeled": true,
+      "nodes": [
+        {"id": 100, "shape": "oval", "center": [740, 640]},
+        {"id": 101, "shape": "rectangle", "center": [774, 776]},
+        {"id": 102, "shape": "diamond", "center": [780, 892]},
+        {"id": 103, "shape": "parallelogram", "center": [650, 1052]},
+        {"id": 104, "shape": "rectangle", "center": [972, 946]},
+        {"id": 105, "shape": "rectangle", "center": [1018, 1045]},
+        {"id": 106, "shape": "rectangle", "center": [1025, 1124]},
+        {"id": 107, "shape": "oval", "center": [880, 1287]}
+      ],
+      "edges": [[100, 101], [101, 102], [102, 103], [102, 104],
+                [103, 107], [104, 105], [105, 106], [106, 107]],
+      "flow_edges": [[100, 101], [101, 102], [102, 103], [102, 104],
+                     [103, 107], [104, 105], [105, 106], [106, 107]]
+    }
+  ]
+}
