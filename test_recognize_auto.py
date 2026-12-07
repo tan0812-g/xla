@@ -15,6 +15,23 @@ from vlm_recognize import derive_symbol_graph
 
 
 class AutoRecognitionTests(unittest.TestCase):
+    def test_filled_diagram_projects_shared_exit_and_feedback(self):
+        dataset = Path(__file__).parent / 'datasets/digital_filled_junction'
+        with tempfile.TemporaryDirectory() as temp:
+            folder, decision = recognize_auto(
+                dataset / 'anhw6.png', Path(temp) / 'result', use_model=False,
+                labels=dataset / 'labels.json')
+            result = json.loads((folder / decision['result']).read_text())
+        self.assertEqual(decision['mode'], 'digital_filled')
+        self.assertTrue(decision['evaluation_summary']['exact'])
+        self.assertTrue(decision['evaluation_summary']['flow']['direction_exact'])
+        feedback = [edge for edge in result['edges']
+                    if edge['flow_from'] in (3, 4) and edge['flow_to'] == 1]
+        self.assertEqual(len(feedback), 2)
+        for edge in feedback:
+            self.assertEqual(edge['flow_basis'], 'graph_topology')
+            self.assertGreaterEqual(max(x for x, y in edge['route']), 500)
+
     def test_digital_arrows_cross_label_gaps_and_preserve_both_directions(self):
         dataset = Path(__file__).parent / 'datasets/digital_labeled_arrows'
         with tempfile.TemporaryDirectory() as temp:

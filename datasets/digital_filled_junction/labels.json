@@ -1,0 +1,20 @@
+{
+  "description": "Đối chiếu theo ảnh gốc. Hai nhánh dưới đi vào một dây chung. Sau điểm nhập, mỗi nhánh có thể đi tới Kết thúc hoặc theo mũi tên vòng về Khách hàng.",
+  "samples": [
+    {
+      "image": "anhw6.png",
+      "size": [506, 629],
+      "labeled": true,
+      "nodes": [
+        {"id": 0, "shape": "oval", "center": [234, 40]},
+        {"id": 1, "shape": "rectangle", "center": [234, 160]},
+        {"id": 2, "shape": "diamond", "center": [234, 263]},
+        {"id": 3, "shape": "rectangle", "center": [60, 367]},
+        {"id": 4, "shape": "rectangle", "center": [402, 367]},
+        {"id": 5, "shape": "oval", "center": [219, 588]}
+      ],
+      "edges": [[0,1],[1,2],[2,3],[2,4],[3,5],[4,5],[3,1],[4,1]],
+      "flow_edges": [[0,1],[1,2],[2,3],[2,4],[3,5],[4,5],[3,1],[4,1]]
+    }
+  ]
+}

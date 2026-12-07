@@ -18,6 +18,7 @@ from image_io import read_image, write_image
 from report_html import write_report
 from direction import orient_edges, infer_routed_flow
 from digital_routes import mark_rounded_boxes, trace_digital_routes, trace_straight_arrows
+from filled_diagrams import extract_filled_diagram
 from open_strokes import detect_open_stroke_nodes, trace_open_stroke_edges, trace_outer_left_returns, trace_outer_right_returns, trace_inner_left_returns, trace_parallel_decision_return, trace_filled_box_left_returns, trace_bottom_bus_returns, align_open_stroke_centers, supplement_open_rectangles, refine_handdrawn_edges, refine_blue_ink_nodes, refine_open_ellipses
 from photo import prepare_photo,draw_page_selection,orient_and_crop
 from er_graph import prune_basic_er_edges
@@ -365,12 +366,20 @@ def extract_graph(image: np.ndarray, *, uml: bool = False, er: bool = False,
     return binary, nodes, graph, edges
 
 
-def extract_graph_selected(image: np.ndarray, *, auto_preprocess: bool = False, **options):
+def extract_graph_selected(image: np.ndarray, *, auto_preprocess: bool = False,
+                           digital_filled: bool = False, **options):
     """Retry a sparse UML graph with local thresholding without using labels."""
     if auto_preprocess and (not options.get('uml') or options.get('adaptive') or
                             options.get('close_gaps') or options.get('open_strokes') or
                             options.get('node_hints') is not None):
         raise ValueError('--auto-preprocess chỉ dùng với --uml, không dùng cùng --adaptive, --close-gaps, --open-strokes hoặc --node-hints.')
+    if digital_filled:
+        filled = extract_filled_diagram(image)
+        if filled is None:
+            raise ValueError('Chưa tìm được đồ thị liên thông từ các vùng tô màu.')
+        _, nodes, graph, _ = filled
+        return (*filled, dict(requested=False, tried=False, selected='filled_color',
+                              base_nodes=len(nodes), base_edges=graph.number_of_edges()))
     original = extract_graph(image, **options)
     _, nodes, graph, _ = original
     selected = 'adaptive_close_gaps' if options.get('adaptive') and options.get('close_gaps') else ('adaptive' if options.get('adaptive') else 'close_gaps' if options.get('close_gaps') else 'otsu')
@@ -408,7 +417,8 @@ def run(input_path: Path, output_dir: Path, *, quiet: bool = False, uml: bool = 
         auto_preprocess: bool = False,
         rotate: int = 0, crop: tuple[int, int, int, int] | None = None,
         er_basic_structure: bool = False, blue_ink: bool = False,
-        blue_ink_saturation: int = 14, digital_upscale: int = 1, digital_straight: bool = False) -> dict:
+        blue_ink_saturation: int = 14, digital_upscale: int = 1, digital_straight: bool = False,
+        digital_filled: bool = False) -> dict:
     if sum((uml, er, graph_mode)) > 1:
         raise ValueError('Chỉ chọn một chế độ ký hiệu: --uml, --er hoặc --graph.')
     if infer_topology and not uml:
@@ -481,7 +491,8 @@ def run(input_path: Path, output_dir: Path, *, quiet: bool = False, uml: bool = 
                                                 er_basic_structure=er_basic_structure,
                                                 blue_ink=blue_ink,
                                                 weak_top_oval=photo_info.get('blue_ink_top_oval_proposal') if photo_info else None,
-                                                auto_preprocess=auto_preprocess)
+                                                auto_preprocess=auto_preprocess,
+                                                digital_filled=digital_filled)
     if digital_straight:
         graph, edges = trace_straight_arrows(image, nodes)
     if digital_upscale == 2:
@@ -612,7 +623,7 @@ def run(input_path: Path, output_dir: Path, *, quiet: bool = False, uml: bool = 
             'adjacency': {str(n): sorted(int(v) for v in flow_graph.successors(n))
                           for n in flow_graph.nodes()},
             'note': 'Đây là giả thuyết hướng đi dựa trên bố cục và cấu trúc đồ thị; cạnh không có đầu mũi tên vẫn cần kiểm tra.'}
-    result = {"image": input_path.name, "recognition_mode": "graph" if graph_mode else "er" if er else "uml" if uml else "simple", "preprocessing_mode": "adaptive" if auto_info['selected'] in ('adaptive','adaptive_close_gaps') else "otsu", "gap_closing": auto_info['selected'] in ('close_gaps','adaptive_close_gaps'), "auto_preprocessing": auto_info, "open_strokes": open_strokes, "hybrid_strokes": hybrid_strokes, "node_source": "manual_hints" if node_hints is not None else "automatic", "topology_inference_requested": infer_topology, "er_basic_structure": er_basic_structure, "er_rejected_edges": graph.graph.get('er_rejected_edges', []), "photo_preprocessing": photo_info, "directed": False, "nodes": nodes,
+    result = {"image": input_path.name, "recognition_mode": "graph" if graph_mode else "er" if er else "uml" if uml else "simple", "preprocessing_mode": "filled_color" if digital_filled else "adaptive" if auto_info['selected'] in ('adaptive','adaptive_close_gaps') else "otsu", "gap_closing": auto_info['selected'] in ('close_gaps','adaptive_close_gaps'), "auto_preprocessing": auto_info, "open_strokes": open_strokes, "hybrid_strokes": hybrid_strokes, "node_source": "manual_hints" if node_hints is not None else "automatic", "topology_inference_requested": infer_topology, "er_basic_structure": er_basic_structure, "er_rejected_edges": graph.graph.get('er_rejected_edges', []), "photo_preprocessing": photo_info, "directed": False, "nodes": nodes,
               "edges": edges,
               "return_wires": return_wires,
               "direction_conflicts": direction_conflicts,

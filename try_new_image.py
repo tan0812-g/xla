@@ -27,6 +27,7 @@ MODES = {
     'digital_straight': dict(photo=False, adaptive=True, digital_straight=True),
     'digital_upscaled': dict(photo=False, adaptive=True, close_gaps=True,
                              digital_upscale=2),
+    'digital_filled': dict(photo=False, digital_filled=True),
 }
 
 
@@ -69,6 +70,9 @@ def compare_image(image_path: Path, output_parent: Path, *, modes=None,
         selected.remove('digital_upscaled')
     if modes is None and min(image.shape[:2]) < 600 and 'digital_straight' in selected:
         selected.remove('digital_straight')
+    if modes is None and (rotate or crop is not None or
+            np.mean(cv2.cvtColor(image, cv2.COLOR_BGR2HSV)[:, :, 1] >= 55) < .04):
+        selected.remove('digital_filled')
     if not selected or len(selected) != len(set(selected)) or any(name not in MODES for name in selected):
         raise ValueError('Danh sách chế độ không hợp lệ hoặc bị lặp.')
     # Fail before creating an output directory for an unreadable source.
@@ -79,6 +83,8 @@ def compare_image(image_path: Path, output_parent: Path, *, modes=None,
     rows = []
     eligible_rows = []
     for name in selected:
+        if modes is None and name == 'digital_filled' and suggest_review_first(eligible_rows)[0]:
+            continue
         native = None
         if modes is None and name == 'digital_straight':
             native = next(row for row in rows if row['mode'] == 'digital_adaptive')

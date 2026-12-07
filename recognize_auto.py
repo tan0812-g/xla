@@ -416,7 +416,7 @@ def recognize_auto(image_path, output_dir=None, *, use_model=True, labels=None):
         except (ValueError,RuntimeError) as exc:
             model_error = str(exc)
     decision = choose_review_candidate(comparison,model_result)
-    if decision['backend']=='geometric' and decision['mode'] in ('digital_upscaled', 'digital_straight'):
+    if decision['backend']=='geometric' and decision['mode'] in ('digital_upscaled', 'digital_straight', 'digital_filled'):
         selected=next(row for row in comparison['results']
                       if row['mode']==decision['mode'])
         result_path = trial_dir / decision['mode'] / 'result.json'
@@ -435,8 +435,12 @@ def recognize_auto(image_path, output_dir=None, *, use_model=True, labels=None):
                 decision['note'] = ('Các cung nhận dạng có dấu hiệu đầu mũi tên. '
                                     'Xem cảnh báo quy tắc lưu đồ trong báo cáo.')
             elif flow['inferred_edge_count']:
-                decision['note'] = ('Một số hướng đi được suy từ bố cục. '
-                                    'Xem ảnh đánh dấu và cảnh báo cấu trúc trong báo cáo.')
+                if decision['mode'] == 'digital_filled':
+                    decision['note'] = ('Các cung qua dây dùng chung được suy từ điểm nhập nhánh. '
+                                        'Xem đường nối thực tế trên ảnh đánh dấu.')
+                else:
+                    decision['note'] = ('Một số hướng đi được suy từ bố cục. '
+                                        'Xem ảnh đánh dấu và cảnh báo cấu trúc trong báo cáo.')
             else:
                 decision['note'] = ' '.join(flow['issues'])
     if blue_selected and comparison.get('review_first') is None:
@@ -538,7 +542,7 @@ def recognize_auto(image_path, output_dir=None, *, use_model=True, labels=None):
                 decision['directed_proposal_evaluation_summary']=flow_evaluation
     if labels is not None and decision['backend'] is not None:
         if decision['backend'] == 'geometric':
-            if decision['mode'] in ('digital_upscaled', 'digital_straight'):
+            if decision['mode'] in ('digital_upscaled', 'digital_straight', 'digital_filled'):
                 geometric=json.loads((output_dir/decision['result']).read_text(encoding='utf-8'))
                 flow_edges = [{'from': edge['flow_from'], 'to': edge['flow_to']}
                               for edge in geometric['edges'] if 'flow_from' in edge]
