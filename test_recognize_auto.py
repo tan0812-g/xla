@@ -22,7 +22,10 @@ class AutoRecognitionTests(unittest.TestCase):
                 dataset / 'anhw5.webp', Path(temp) / 'result', use_model=False,
                 labels=dataset / 'labels.json')
             result = json.loads((folder / decision['result']).read_text())
+            report_html = (folder / 'index.html').read_text()
         self.assertEqual(decision['mode'], 'digital_straight')
+        self.assertEqual(decision['status'], 'structure_warning')
+        self.assertIn('Kiểm tra cấu trúc lưu đồ', report_html)
         self.assertTrue(decision['evaluation_summary']['exact'])
         self.assertTrue(decision['evaluation_summary']['flow']['direction_exact'])
         self.assertEqual(result['summary']['flow_hypothesis']['visual_edge_count'], 13)

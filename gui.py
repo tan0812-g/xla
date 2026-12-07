@@ -18,7 +18,7 @@ from batch import process_folder
 from benchmark import benchmark
 from evaluate import evaluate
 from image_io import read_image
-from recognize_auto import recognize_auto
+from recognize_auto import AUTO_STATUS_LABELS, recognize_auto
 
 
 class Application:
@@ -362,16 +362,16 @@ class Application:
             self.views['proposal'].configure(image='')
             self.images.pop('proposal', None)
             self.tabs.select(self.views['original'].master)
-        status = {'candidate_review':'Ứng viên cần kiểm tra',
-                  'needs_manual_review':'Cần xem lại thủ công'}.get(
-                      decision.get('status'), decision.get('status','Chưa rõ'))
+        status = AUTO_STATUS_LABELS.get(decision.get('status'), 'Chưa rõ')
         backend = {'geometric':'Hình học', 'local_model':'Mô hình cục bộ',
                    'blue_ink_geometry':'Nét mực màu'}.get(
                        decision.get('backend'), 'Chưa chọn phương án')
         counts = (f"{decision.get('node_count')} ký hiệu, {decision.get('edge_count')} cạnh/cung"
                   if decision.get('node_count') is not None else 'Chưa có đồ thị đề xuất')
-        if decision.get('return_wire_count'):
-            counts += f", {decision['return_wire_count']} nhánh hồi tiếp"
+        if decision.get('return_wire_count') and decision.get('backend') == 'geometric':
+            pairs = decision['edge_count']
+            arcs = pairs + decision['return_wire_count']
+            counts = f"{decision['node_count']} ký hiệu, {pairs} cặp nối, {arcs} đường nối"
         self.summary.set(f'{status} | {backend} | {counts}. {decision.get("note") or decision.get("reason") or ""}')
         self.result_path.set(str(output))
         self.report_file = output/'index.html'

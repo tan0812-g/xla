@@ -17,6 +17,13 @@ from try_new_image import MODES, compare_image
 from vlm_recognize import draw_symbol_preview, evaluate_symbol_graph, recognize as recognize_model
 
 
+AUTO_STATUS_LABELS = {
+    'candidate_review': 'Ứng viên cần kiểm tra',
+    'needs_manual_review': 'Cần xem lại nhận dạng',
+    'structure_warning': 'Có cảnh báo cấu trúc lưu đồ',
+}
+
+
 def inspect_model_flow(symbol_graph):
     nodes = symbol_graph['nodes']
     edges = symbol_graph['edges']
@@ -415,7 +422,18 @@ def recognize_auto(image_path, output_dir=None, *, use_model=True, labels=None):
             decision['status']='needs_manual_review'
             result_path = trial_dir / decision['mode'] / 'result.json'
             flow = json.loads(result_path.read_text(encoding='utf-8'))['summary']['flow_hypothesis']
-            decision['note'] = ' '.join(flow['issues'])
+            decision['flow_issues'] = flow['issues']
+            if (flow['status'] == 'issues' and flow['complete'] and
+                    flow['visual_edge_count'] == flow['edge_count'] and
+                    not flow['conflict_edge_count']):
+                decision['status'] = 'structure_warning'
+                decision['note'] = ('Các cung nhận dạng có dấu hiệu đầu mũi tên. '
+                                    'Xem cảnh báo quy tắc lưu đồ trong báo cáo.')
+            elif flow['inferred_edge_count']:
+                decision['note'] = ('Một số hướng đi được suy từ bố cục. '
+                                    'Xem ảnh đánh dấu và cảnh báo cấu trúc trong báo cáo.')
+            else:
+                decision['note'] = ' '.join(flow['issues'])
     if blue_selected and comparison.get('review_first') is None:
         decision={'backend':'blue_ink_geometry','mode':'blue_ink_graph',
                   'status':'candidate_review','node_count':blue_result['node_count'],
@@ -571,17 +589,22 @@ def recognize_auto(image_path, output_dir=None, *, use_model=True, labels=None):
            if decision.get('base_geometry_evaluation') else '')
         + '</p>'
         f'</section>' if decision.get('directed_proposal') else '')
+    flow_section = ''
+    if decision.get('flow_issues'):
+        items = ''.join(f'<li>{escape(issue)}</li>' for issue in decision['flow_issues'])
+        flow_section = f'<section><h2>Kiểm tra cấu trúc lưu đồ</h2><ul>{items}</ul></section>'
+    status_label = AUTO_STATUS_LABELS.get(decision['status'], decision['status'])
     html = ('<!doctype html><html lang="vi"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>Thử ảnh sơ đồ</title><style>body{font:16px system-ui,sans-serif;'
             'max-width:1000px;margin:auto;padding:24px}img{max-width:100%;max-height:950px}'
             'a{color:#185ca6}</style></head><body><h1>Giả thuyết nhận dạng</h1>'
             f'<p><strong>{escape(decision["backend"] or "Chưa chọn")}</strong> '
-            f'({escape(decision["status"])}): '
+            f'({escape(status_label)}): '
             f'{escape(decision["reason"])}</p><p>{escape(decision["note"])}</p>'
             f'<p>{result_link}{evaluation_link}<a href="{escape(str((trial_dir/"index.html").relative_to(output_dir)))}">'
             'So sánh các chế độ hình học</a> · <a href="decision.json">Quyết định JSON</a></p>'
-            f'{preview}{directed_section}</body></html>')
+            f'{preview}{flow_section}{directed_section}</body></html>')
     (output_dir/'index.html').write_text(html,encoding='utf-8')
     return output_dir,decision
 
