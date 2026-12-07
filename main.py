@@ -518,6 +518,16 @@ def run(input_path: Path, output_dir: Path, *, quiet: bool = False, uml: bool = 
             trace_digital_routes(image, nodes, graph, edges)
             by_id = {node['id']: node for node in nodes}
             for edge in edges:
+                routed_arrow = edge.pop('routed_arrow', None)
+                if routed_arrow is not None:
+                    source, target = routed_arrow
+                    if edge['from'] != source:
+                        edge['route'].reverse()
+                    edge.update({'from': source, 'to': target, 'direction': 'arrowhead',
+                                 'flow_from': source, 'flow_to': target, 'flow_basis': 'arrowhead'})
+                    for key in ('inferred_from', 'inferred_to', 'direction_basis', 'visual_direction'):
+                        edge.pop(key, None)
+                    continue
                 first, second = by_id[edge['from']], by_id[edge['to']]
                 a, b = first['id'], second['id']
                 ax, ay = first['center']

@@ -15,6 +15,34 @@ from vlm_recognize import derive_symbol_graph
 
 
 class AutoRecognitionTests(unittest.TestCase):
+    def test_native_chain_restores_symbol_missed_by_standard_mode(self):
+        dataset = Path(__file__).parent / 'datasets/user_flowcharts'
+        with tempfile.TemporaryDirectory() as temp:
+            _, decision = recognize_auto(
+                dataset / 'images-4.jpeg', Path(temp) / 'result', use_model=False,
+                labels=dataset / 'verified_labels.json')
+        self.assertEqual(decision['mode'], 'native_adaptive')
+        self.assertEqual(decision['evaluation_summary']['exact_graphs'], 1)
+
+    def test_native_open_strokes_preserves_edges_lost_by_page_rectification(self):
+        dataset = Path(__file__).parent / 'datasets/user_flowcharts'
+        with tempfile.TemporaryDirectory() as temp:
+            _, decision = recognize_auto(
+                dataset / 'images-2.png', Path(temp) / 'result', use_model=False,
+                labels=dataset / 'verified_labels.json')
+        self.assertEqual(decision['mode'], 'native_open_strokes')
+        self.assertEqual(decision['evaluation_summary']['exact_graphs'], 1)
+        self.assertEqual(decision['status'], 'needs_manual_review')
+
+    def test_small_digital_loop_keeps_arrow_into_decision(self):
+        dataset = Path(__file__).parent / 'datasets/web_holdout_anhw1'
+        with tempfile.TemporaryDirectory() as temp:
+            _, decision = recognize_auto(
+                dataset / 'anhw1.webp', Path(temp) / 'result', use_model=False,
+                labels=dataset / 'labels.json')
+        self.assertEqual(decision['mode'], 'digital_upscaled')
+        self.assertTrue(decision['evaluation_summary']['flow']['direction_exact'])
+
     def test_filled_diagram_projects_shared_exit_and_feedback(self):
         dataset = Path(__file__).parent / 'datasets/digital_filled_junction'
         with tempfile.TemporaryDirectory() as temp:
@@ -183,6 +211,17 @@ class AutoRecognitionTests(unittest.TestCase):
             self.assertEqual(saved['backend'],'local_model')
             self.assertEqual(saved['symbol_graph'],'model/symbol_graph.json')
             self.assertIn('model/symbol_preview.png',(folder/'index.html').read_text())
+            rejected = {'status':'mismatch', 'reference_mode':'standard',
+                        'reason':'Khung lệch.'}
+            with patch('recognize_auto.compare_image',return_value=(root/'rejected'/'trials'/'run1',report)), \
+                 patch('recognize_auto.recognize_model',return_value=model), \
+                 patch('recognize_auto.check_visual_alignment',return_value=rejected), \
+                 patch('recognize_auto.inspect_long_model_edges') as inspect_edges:
+                _, decision = recognize_auto(root/'photo.png',root/'rejected')
+            self.assertIsNone(decision['backend'])
+            self.assertNotIn('preview', decision)
+            self.assertNotIn('result', decision)
+            inspect_edges.assert_not_called()
 
     def test_model_unknown_shapes_require_manual_review(self):
         report = {'review_first':None,'selection_reason':'Chưa chọn','results':[]}

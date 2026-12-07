@@ -28,6 +28,9 @@ MODES = {
     'digital_upscaled': dict(photo=False, adaptive=True, close_gaps=True,
                              digital_upscale=2),
     'digital_filled': dict(photo=False, digital_filled=True),
+    'native_adaptive': dict(photo=False, adaptive=True),
+    'native_standard': dict(photo=False),
+    'native_open_strokes': dict(photo=False, open_strokes=True),
 }
 
 
@@ -73,6 +76,12 @@ def compare_image(image_path: Path, output_parent: Path, *, modes=None,
     if modes is None and (rotate or crop is not None or
             np.mean(cv2.cvtColor(image, cv2.COLOR_BGR2HSV)[:, :, 1] >= 55) < .04):
         selected.remove('digital_filled')
+    if modes is None and (rotate or crop is not None):
+        selected.remove('native_adaptive')
+        selected.remove('native_open_strokes')
+        selected.remove('native_standard')
+    if modes is None and 'digital_adaptive' in selected:
+        selected.remove('native_adaptive')
     if not selected or len(selected) != len(set(selected)) or any(name not in MODES for name in selected):
         raise ValueError('Danh sách chế độ không hợp lệ hoặc bị lặp.')
     # Fail before creating an output directory for an unreadable source.
@@ -83,7 +92,8 @@ def compare_image(image_path: Path, output_parent: Path, *, modes=None,
     rows = []
     eligible_rows = []
     for name in selected:
-        if modes is None and name == 'digital_filled' and suggest_review_first(eligible_rows)[0]:
+        if (modes is None and name in ('digital_filled', 'native_adaptive', 'native_standard', 'native_open_strokes')
+                and suggest_review_first(eligible_rows)[0]):
             continue
         native = None
         if modes is None and name == 'digital_straight':

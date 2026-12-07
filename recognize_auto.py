@@ -40,6 +40,16 @@ def inspect_model_flow(symbol_graph):
     return check_simple_flowchart(undirected,directed,True)
 
 
+def count_matching_centers(first, second, tolerance):
+    """Count one-to-one matches so a single box cannot support several symbols."""
+    matches = nx.Graph()
+    for i, center in enumerate(first):
+        for j, candidate in enumerate(second):
+            if math.dist(center, candidate) < tolerance:
+                matches.add_edge(('reference', i), ('candidate', j))
+    return len(nx.max_weight_matching(matches, maxcardinality=True))
+
+
 def check_visual_alignment(comparison, trial_dir, symbol_graph, image_path):
     """Check model centers against stable, sizeable CV outlines when available."""
     if not image_path.exists():
@@ -71,20 +81,17 @@ def check_visual_alignment(comparison, trial_dir, symbol_graph, image_path):
             nodes=[dict(node,center=point.tolist()) for node,point in zip(nodes,original)]
         nodes = [node for node in nodes
                  if node['bbox'][2] >= short*.03 and node['bbox'][3] >= short*.03]
-        if 3 <= len(nodes) <= 8:
-            candidates.append((row['mode'],nodes))
+        if 3 <= len(nodes) <= 24:
+            candidates.append((row['mode'], [node['center'] for node in nodes]))
+    model_centers = [node['center'] for node in symbol_graph['nodes']]
     for mode,reference in candidates:
-        corroborating = sum(
-            len(other) >= len(reference)*.75 and
-            sum(min((math.dist(node['center'],peer['center']) for peer in other),
-                    default=float('inf')) < short*.025 for node in reference)
-            >= len(reference)*.75
+        corroborating = any(
+            count_matching_centers(reference, other, short*.025)
+            >= max(len(reference), len(other))*.75
             for other_mode,other in candidates if other_mode != mode)
-        if corroborating < 1:
+        if not corroborating:
             continue
-        matched = sum(min((math.dist(node['center'],model['center'])
-                           for model in symbol_graph['nodes']),default=float('inf'))
-                      < short*.04 for node in reference)
+        matched = count_matching_centers(reference, model_centers, short*.04)
         return {'status':'aligned' if matched >= len(reference)*.5 else 'mismatch',
                 'reference_mode':mode,'reference_nodes':len(reference),
                 'matched_model_centers':matched,
@@ -95,10 +102,10 @@ def check_visual_alignment(comparison, trial_dir, symbol_graph, image_path):
     if len(blue_rectangles)>=3:
         model_rectangles=[node for node in symbol_graph['nodes']
                           if node['shape']=='rectangle']
-        matched=sum(min((math.dist([box['bbox'][0]+box['bbox'][2]/2,
-                                    box['bbox'][1]+box['bbox'][3]/2],node['center'])
-                         for node in model_rectangles),default=float('inf'))
-                    <short*.05 for box in blue_rectangles)
+        centers = [[x+w/2, y+h/2] for x, y, w, h in
+                   (box['bbox'] for box in blue_rectangles)]
+        matched = count_matching_centers(centers, [node['center'] for node in model_rectangles],
+                                         short*.05)
         return {'status':'mismatch' if matched<len(blue_rectangles)*.5 else 'aligned',
                 'reference_mode':'blue_ink_rectangles',
                 'reference_nodes':len(blue_rectangles),
@@ -127,11 +134,106 @@ def check_colored_background(image_path, trial_dir, comparison):
     image=read_image(image_path)
     saturation=cv2.cvtColor(image,cv2.COLOR_BGR2HSV)[:,:,1]
     height,width=saturation.shape
-    vivid=sum(0<=n['center'][0]<width and 0<=n['center'][1]<height and
-              saturation[n['center'][1],n['center'][0]]>100 for n in nodes)
+    vivid = 0
+    padding = max(3, round(min(height, width)*.008))
+    for node in nodes:
+        x, y, w, h = node['bbox']
+        left, top = max(0, x-padding), max(0, y-padding)
+        right, bottom = min(width, x+w+padding), min(height, y+h+padding)
+        surrounding = np.concatenate((
+            saturation[top:y, left:right].ravel(),
+            saturation[y+h:bottom, left:right].ravel(),
+            saturation[y:y+h, left:x].ravel(),
+            saturation[y:y+h, x+w:right].ravel(),
+        ))
+        if surrounding.size and np.mean(surrounding > 100) > .6:
+            vivid += 1
     fraction=vivid/len(nodes)
     return {'status':'outside_paper' if fraction>.6 else 'plausible',
             'vivid_node_fraction':float(round(fraction,3)),'mode':mode}
+
+
+def same_graph_geometry(reference, other, tolerance):
+    """Compare symbol positions, types and undirected pairs between runs."""
+    nodes = reference['nodes']
+    if len(other['nodes']) != len(nodes) or len(other['edges']) != len(reference['edges']):
+        return False
+    unused = {node['id'] for node in nodes}
+    mapping = {}
+    for node in other['nodes']:
+        matches = sorted((math.dist(node['center'], peer['center']), peer['id'])
+                         for peer in nodes if peer['id'] in unused
+                         and peer['shape'] == node['shape'])
+        if not matches or matches[0][0] > tolerance:
+            return False
+        mapping[node['id']] = matches[0][1]
+        unused.remove(matches[0][1])
+    pairs = {frozenset((edge['from'], edge['to'])) for edge in reference['edges']}
+    remapped = {frozenset((mapping[edge['from']], mapping[edge['to']]))
+                for edge in other['edges']}
+    return pairs == remapped
+
+
+def choose_agreeing_geometry(image_path, trial_dir, comparison):
+    """Resolve ties when two different detectors find the same connected graph."""
+    if not Path(image_path).is_file():
+        return None
+    tolerance = min(read_image(image_path).shape[:2])*.025
+    candidates = []
+    for row in comparison['results']:
+        if (row['mode'] not in ('standard', 'open_strokes', 'adaptive_close', 'native_adaptive', 'native_standard')
+                or row['status'] != 'ok' or not row['connected']
+                or not 3 <= row['node_count'] <= 24 or row['edge_count'] < row['node_count']-1):
+            continue
+        result = json.loads((trial_dir / row['mode'] / 'result.json').read_text(encoding='utf-8'))
+        candidates.append((row, result))
+    agreeing = [row for row, result in candidates
+                if any(row is not peer and same_graph_geometry(result, other, tolerance)
+                       for peer, other in candidates)]
+    if not agreeing:
+        return None
+    return max(agreeing, key=lambda row: (row['flow_complete'], row['visual_directions']))['mode']
+
+
+def native_recovers_linear_symbols(image_path, trial_dir, comparison):
+    """Accept added symbols when the original chain survives in the same order."""
+    if not Path(image_path).is_file():
+        return False
+    rows = {row['mode']: row for row in comparison['results']}
+    standard = rows.get('standard', {})
+    native = rows.get('native_adaptive', {})
+    if not (standard.get('connected') and native.get('connected') and native.get('flow_complete')
+            and 4 <= standard['node_count'] < native['node_count'] <= standard['node_count']+2
+            and all(row['edge_count'] == row['node_count']-1 for row in (standard, native))):
+        return False
+    baseline, candidate = [
+        json.loads((trial_dir / row['mode'] / 'result.json').read_text(encoding='utf-8'))
+        for row in (standard, native)]
+    if (baseline.get('photo_preprocessing') or {}).get('page_rectified'):
+        return False
+    if not any(node['shape'] == 'unknown' for node in baseline['nodes']):
+        return False
+    if any(node['shape'] == 'unknown' for node in candidate['nodes']):
+        return False
+
+    def chain(result):
+        graph = nx.Graph()
+        graph.add_edges_from((edge['from'], edge['to']) for edge in result['edges'])
+        if max(dict(graph.degree()).values()) > 2:
+            return []
+        ends = [node for node, degree in graph.degree() if degree == 1]
+        centers = {node['id']: node['center'] for node in result['nodes']}
+        return [centers[node] for node in nx.shortest_path(graph, *ends)]
+
+    original = chain(baseline)
+    expanded = chain(candidate)
+    tolerance = min(read_image(image_path).shape[:2])*.025
+    for direction in (expanded, expanded[::-1]):
+        remaining = iter(direction)
+        if original and all(any(math.dist(center, other) < tolerance for other in remaining)
+                            for center in original):
+            return True
+    return False
 
 
 def choose_digital_consensus(image_path, trial_dir, comparison):
@@ -163,25 +265,16 @@ def choose_digital_consensus(image_path, trial_dir, comparison):
     if (not 5<=len(nodes)<=20 or len(baseline['edges'])<len(nodes)-1 or
             sum(node['shape']=='diamond' for node in nodes)<1):
         return None
-    baseline_edges={frozenset((edge['from'],edge['to'])) for edge in baseline['edges']}
-    tolerance=min(image.shape[:2])*.025
-    for other in graphs[1:]:
-        if len(other['nodes'])!=len(nodes) or len(other['edges'])!=len(baseline['edges']):
-            return None
-        unused={node['id'] for node in nodes}
-        mapping={}
-        for node in other['nodes']:
-            matches=sorted((math.dist(node['center'],peer['center']),peer['id'])
-                           for peer in nodes if peer['id'] in unused and
-                           peer['shape']==node['shape'])
-            if not matches or matches[0][0]>tolerance:
-                return None
-            mapping[node['id']]=matches[0][1]
-            unused.remove(matches[0][1])
-        remapped={frozenset((mapping[edge['from']],mapping[edge['to']]))
-                  for edge in other['edges']}
-        if remapped!=baseline_edges:
-            return None
+    tolerance = min(image.shape[:2])*.025
+    if not all(same_graph_geometry(baseline, other, tolerance) for other in graphs[1:]):
+        return None
+    enlarged = rows.get('digital_upscaled', {})
+    if (enlarged.get('status') == 'ok' and enlarged['flow_complete']
+            and enlarged['visual_directions'] > rows['standard']['visual_directions']):
+        result = json.loads((trial_dir/'digital_upscaled'/'result.json').read_text(encoding='utf-8'))
+        if same_graph_geometry(baseline, result, tolerance):
+            return {'mode':'digital_upscaled',
+                    'reason':'Kết quả phóng to giữ đúng các cặp nối mà các bộ dò đồng thuận và tìm thấy nhiều đầu mũi tên hơn.'}
     return {'mode':'standard',
             'reason':'Ba chế độ hình học đồng ý về vị trí, loại ký hiệu và cặp nút nối trên ảnh sơ đồ số nền trắng; hướng cung vẫn cần kiểm tra.'}
 
@@ -376,7 +469,7 @@ def recognize_auto(image_path, output_dir=None, *, use_model=True, labels=None):
     if consensus is not None:
         comparison['review_first']=consensus['mode']
         comparison['selection_reason']=consensus['reason']
-        comparison['digital_consensus']=True
+        comparison['digital_consensus']=consensus['mode']=='standard'
     if comparison.get('review_first') is None:
         rows={row['mode']:row for row in comparison['results']}
         enlarged=rows.get('digital_upscaled')
@@ -390,6 +483,29 @@ def recognize_auto(image_path, output_dir=None, *, use_model=True, labels=None):
             comparison['selection_reason']=(
                 'Ảnh số nhỏ: phóng to khi dò giữ đủ ký hiệu và tìm thêm đường nối. '
                 'Cần kiểm tra hướng và các điểm hợp nhánh.')
+    if comparison.get('review_first') is None:
+        if native_recovers_linear_symbols(image_path, trial_dir, comparison):
+            comparison['review_first'] = 'native_adaptive'
+            comparison['selection_reason'] = (
+                'Dò ảnh gốc giữ nguyên thứ tự các khối và tìm thêm ký hiệu trên cùng đường nối.')
+        elif agreed_mode := choose_agreeing_geometry(image_path, trial_dir, comparison):
+            comparison['review_first'] = agreed_mode
+            comparison['selection_reason'] = (
+                'Hai bộ dò tìm được cùng ký hiệu và cặp nối. '
+                'Đối chiếu hướng mũi tên trên ảnh đánh dấu.')
+    if comparison.get('review_first') is None:
+        rows = {row['mode']: row for row in comparison['results']}
+        original = rows.get('native_open_strokes')
+        photo = rows.get('open_strokes')
+        if (original and photo and original['status'] == photo['status'] == 'ok'
+                and photo['page_rectified'] and not photo['connected']
+                and original['connected'] and original['node_count'] >= 8
+                and abs(original['node_count']-photo['node_count']) <= 1
+                and original['edge_count'] >= photo['edge_count'] + 2):
+            comparison['review_first'] = 'native_open_strokes'
+            comparison['selection_reason'] = (
+                'Dò nét trên ảnh gốc cho đồ thị liên thông khi nắn trang làm mất đường nối. '
+                'Cần đối chiếu hướng mũi tên.')
     background_check=check_colored_background(image_path,trial_dir,comparison)
     if background_check['status']=='outside_paper':
         comparison['review_first']=None
@@ -416,7 +532,8 @@ def recognize_auto(image_path, output_dir=None, *, use_model=True, labels=None):
         except (ValueError,RuntimeError) as exc:
             model_error = str(exc)
     decision = choose_review_candidate(comparison,model_result)
-    if decision['backend']=='geometric' and decision['mode'] in ('digital_upscaled', 'digital_straight', 'digital_filled'):
+    if decision['backend']=='geometric' and decision['mode'] in (
+            'digital_upscaled', 'digital_straight', 'digital_filled', 'native_open_strokes'):
         selected=next(row for row in comparison['results']
                       if row['mode']==decision['mode'])
         result_path = trial_dir / decision['mode'] / 'result.json'
@@ -461,10 +578,6 @@ def recognize_auto(image_path, output_dir=None, *, use_model=True, labels=None):
         alignment = check_visual_alignment(comparison,trial_dir,
                                            model_result['symbol_graph'],image_path)
         decision['visual_alignment'] = alignment
-        if alignment['status'] == 'mismatch':
-            decision['status'] = 'needs_manual_review'
-            decision['note'] = ('Vị trí hộp mô hình không khớp các khung được phát hiện trực tiếp trên ảnh; '
-                                'cần kiểm tra thủ công.')
         if alignment.get('reference_mode')=='blue_ink_rectangles':
             preview=read_image(image_path).copy()
             for proposal in alignment['reference_boxes']:
@@ -473,6 +586,21 @@ def recognize_auto(image_path, output_dir=None, *, use_model=True, labels=None):
             from image_io import write_image
             write_image(output_dir/'blue_ink_rectangles.png',preview)
             decision['blue_ink_rectangles_preview']='blue_ink_rectangles.png'
+        if alignment['status'] == 'mismatch':
+            decision.update(
+                backend=None, mode=None, node_count=None, edge_count=None,
+                status='needs_manual_review',
+                reason=alignment['reason'],
+                note=('Khung mô hình lệch khỏi các ký hiệu dò được từ ảnh. '
+                      'Chưa chọn đồ thị để sử dụng.'),
+            )
+            decision['rejected_model_preview'] = 'model/symbol_preview.png'
+            reference = trial_dir / alignment['reference_mode'] / 'detected.png'
+            if reference.is_file():
+                decision['preview'] = str(reference.relative_to(output_dir))
+            elif decision.get('blue_ink_rectangles_preview'):
+                decision['preview'] = decision['blue_ink_rectangles_preview']
+    if decision['backend'] == 'local_model':
         edge_evidence=inspect_long_model_edges(image_path,model_result['symbol_graph'])
         decision['edge_evidence']=edge_evidence
         proposed=build_edge_proposal(model_result['symbol_graph'],edge_evidence)
@@ -590,6 +718,10 @@ def recognize_auto(image_path, output_dir=None, *, use_model=True, labels=None):
                    if decision.get('result') else '')
     evaluation_link = (f'<a href="{escape(decision["evaluation"])}">Đánh giá theo nhãn</a> · '
                        if decision.get('evaluation') else '')
+    rejected_link = ''
+    if decision.get('rejected_model_preview') and (output_dir / decision['rejected_model_preview']).is_file():
+        rejected_link = (f'<a href="{escape(decision["rejected_model_preview"])}">'
+                         'Xem ảnh mô hình bị loại</a> · ')
     directed_section = (
         f'<section><h2>Đề xuất hướng cung từ ghép đồ thị</h2>'
         f'<p>Hướng do mô hình gợi ý; kiểm tra mũi tên trên ảnh.</p>'
@@ -611,7 +743,7 @@ def recognize_auto(image_path, output_dir=None, *, use_model=True, labels=None):
             f'<p><strong>{escape(decision["backend"] or "Chưa chọn")}</strong> '
             f'({escape(status_label)}): '
             f'{escape(decision["reason"])}</p><p>{escape(decision["note"])}</p>'
-            f'<p>{result_link}{evaluation_link}<a href="{escape(str((trial_dir/"index.html").relative_to(output_dir)))}">'
+            f'<p>{result_link}{evaluation_link}{rejected_link}<a href="{escape(str((trial_dir/"index.html").relative_to(output_dir)))}">'
             'So sánh các chế độ hình học</a> · <a href="decision.json">Quyết định JSON</a></p>'
             f'{preview}{flow_section}{directed_section}</body></html>')
     (output_dir/'index.html').write_text(html,encoding='utf-8')

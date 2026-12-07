@@ -360,8 +360,9 @@ def evaluate(labels, output, *, uml=False, er=False, graph_mode=False,
                               for wire in graph.graph.get('return_wires', []))
         elapsed=(perf_counter()-start)*1000
         tolerance=min(sample['size'])*0.02
-        graph_pairs=list(graph.edges())+[(wire['from'],wire['to'])
-                                        for wire in graph.graph.get('return_wires',[])]
+        graph_pairs = {tuple(sorted(edge)) for edge in graph.edges()}
+        graph_pairs.update(tuple(sorted((wire['from'], wire['to'])))
+                           for wire in graph.graph.get('return_wires', []))
         row=score(nodes,graph_pairs,sample,tolerance)
         directed_row=score_directions(nodes,oriented,sample,tolerance)
         inferred_row=(score_flow_edges(nodes,inferred,sample,tolerance)

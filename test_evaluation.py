@@ -101,6 +101,8 @@ class EvaluationTests(unittest.TestCase):
                               open_strokes=True,blue_ink=True,
                               blue_ink_saturation=20,infer_topology=True)
         summary = report['summary']
+        self.assertEqual(summary['edge_precision'], 1.0)
+        self.assertEqual(summary['edge_recall'], 1.0)
         self.assertEqual((summary['flow_hypothesis_correct_edges'],
                           summary['flow_hypothesis_expected_edges']), (5,5))
         self.assertEqual(summary['flow_hypothesis_recall'], 1.0)

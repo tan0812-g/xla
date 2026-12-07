@@ -32,11 +32,15 @@ def trace_digital_routes(image, nodes, graph, edges):
     columns = {node['center'][0] for node in nodes}
     rows = {node['center'][1] for node in nodes}
 
-    def ports(node):
+    def ports(node, off_center=False):
         x, y, w, h = node['bbox']
         cx, cy = node['center']
-        return [((x, cy), (-1, 0)), ((x+w, cy), (1, 0)),
-                ((cx, y), (0, -1)), ((cx, y+h), (0, 1))]
+        result = [((x, cy), (-1, 0)), ((x+w, cy), (1, 0)),
+                  ((cx, y), (0, -1)), ((cx, y+h), (0, 1))]
+        if off_center and node['shape'] == 'rectangle':
+            for offset in (-w//3, w//3):
+                result.extend([((cx+offset, y), (0, -1)), ((cx+offset, y+h), (0, 1))])
+        return result
 
     def routes(start, end, start_dir, end_dir):
         if abs(start_dir[0]) != abs(end_dir[0]):
@@ -73,14 +77,10 @@ def trace_digital_routes(image, nodes, graph, edges):
             cost += length + 4*gaps + 3
         return cost
 
-    for edge in edges:
-        if edge.get('route'):
-            continue
-        a, b = edge['from'], edge['to']
-        boxes = [node['bbox'] for node in nodes if node['id'] not in (a, b)]
+    def find_route(a, b, boxes, off_center=False):
         best = None
-        for start, start_dir in ports(by_id[a]):
-            for end, end_dir in ports(by_id[b]):
+        for start, start_dir in ports(by_id[a], off_center):
+            for end, end_dir in ports(by_id[b], off_center):
                 for points in routes(start, end, start_dir, end_dir):
                     if (np.dot(np.subtract(points[1], start), start_dir) <= 0 or
                             np.dot(np.subtract(points[-2], end), end_dir) <= 0):
@@ -88,9 +88,39 @@ def trace_digital_routes(image, nodes, graph, edges):
                     cost = score(points, boxes)
                     if cost is not None and (best is None or cost < best[0]):
                         best = cost, points
+        return best
+
+    def has_head(port, previous):
+        direction = np.subtract(previous, port).astype(float)
+        direction /= np.linalg.norm(direction)
+        perpendicular = np.array([-direction[1], direction[0]])
+        for side in (-1, 1):
+            samples = np.rint(port + np.arange(3, 10)[:, None]*direction
+                              + side*2*perpendicular).astype(int)
+            xs, ys = samples.T
+            if (xs.min() < 0 or ys.min() < 0 or xs.max() >= gray.shape[1]
+                    or ys.max() >= gray.shape[0] or np.count_nonzero(gray[ys, xs] < 225) < 2):
+                return False
+        return True
+
+    for edge in edges:
+        if edge.get('route'):
+            continue
+        a, b = edge['from'], edge['to']
+        boxes = [node['bbox'] for node in nodes if node['id'] not in (a, b)]
+        best = find_route(a, b, boxes)
+        # Off-center ports are common on loop wires that enter through a corner.
+        if best is None and {by_id[a]['shape'], by_id[b]['shape']} == {'rectangle', 'diamond'}:
+            best = find_route(a, b, boxes, off_center=True)
         if best is not None:
-            edge['route'] = [list(point) for point in best[1]]
+            route = best[1]
+            edge['route'] = [list(point) for point in route]
             edge['detection'] = 'digital_ink_route'
+            if len(route) > 2:
+                at_a = has_head(route[0], route[1])
+                at_b = has_head(route[-1], route[-2])
+                if at_a != at_b:
+                    edge['routed_arrow'] = [b, a] if at_a else [a, b]
             graph.edges[a, b].update(route=edge['route'], detection=edge['detection'])
 
 
