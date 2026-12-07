@@ -9,7 +9,7 @@ python3 -m pip install -r requirements.txt
 python3 gui.py
 ```
 
-Mã nguồn và bộ ảnh kiểm thử nằm trong Git. Các kết quả chạy trong `results/` và báo cáo Word (`*.docx`) được tạo trên máy, không đưa vào repository. Cài các thư viện từ `requirements.txt` rồi chạy lại các lệnh bên dưới để tạo báo cáo mới.
+Mã nguồn, bộ ảnh kiểm thử và báo cáo chính `Bao_cao_De_41_4_phan.docx` nằm trong Git. Các kết quả chạy trong `results/` và những báo cáo Word khác (`*.docx`) được tạo trên máy, không đưa vào repository. Có thể chạy `python3 update_report_algorithm.py` để bổ sung lại phần công nghệ và thuật toán vào một bản báo cáo chính chưa có các mục đó. Cài các thư viện từ `requirements.txt` rồi chạy lại các lệnh bên dưới để tạo kết quả nhận dạng mới.
 
 - **Chọn ảnh → Nhận dạng ảnh mới**: thử các cách xử lý, dùng mô hình cục bộ khi cần, rồi xem ảnh đề xuất và trạng thái cần kiểm tra. Có thể bỏ chọn “Dùng mô hình khi cần” để chỉ dùng bộ dò hình học. Mở báo cáo để so sánh các cách xử lý.
 - **Sơ đồ cơ bản**: chạy bộ dò đơn giản và xem ký hiệu, đường nối, đồ thị, ảnh nhị phân cùng ma trận kề.
