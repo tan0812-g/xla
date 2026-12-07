@@ -1,5 +1,6 @@
-"""Trace orthogonal connectors on small digital diagrams."""
+"""Trace connectors on digital diagrams."""
 import cv2
+import networkx as nx
 import numpy as np
 
 
@@ -71,3 +72,91 @@ def trace_digital_routes(image, nodes, graph, edges):
             edge['route'] = [list(point) for point in best[1]]
             edge['detection'] = 'digital_ink_route'
             graph.edges[a, b].update(route=edge['route'], detection=edge['detection'])
+
+
+def trace_straight_arrows(image, nodes):
+    """Find straight wires with visible arrowheads across gaps left by labels."""
+    graph = nx.Graph()
+    graph.add_nodes_from((node['id'], {'center': node['center'], 'shape': node['shape']})
+                         for node in nodes)
+    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    height, width = gray.shape
+    mask = np.zeros(gray.shape, np.int32)
+    for index, node in enumerate(nodes, 1):
+        x, y, w, h = node['bbox']
+        cx, cy = node['center']
+        if node['shape'] == 'diamond':
+            points = np.array([(x, cy), (cx, y), (x+w-1, cy), (cx, y+h-1)])
+            cv2.fillConvexPoly(mask, points, index)
+        elif node['shape'] == 'oval':
+            cv2.ellipse(mask, (cx, cy), (w//2, h//2), 0, 0, 360, index, -1)
+        else:
+            cv2.rectangle(mask, (x, y), (x+w-1, y+h-1), index, -1)
+
+    ink = np.uint8((gray < 195) & (mask == 0))
+    distance = cv2.distanceTransform(1-ink, cv2.DIST_L2, 3)
+    segments = cv2.HoughLinesP(ink*255, 1, np.pi/360, 10, minLineLength=12, maxLineGap=3)
+    if segments is None:
+        return graph, []
+    steps = np.arange(1, max(height, width))[:, None]
+    head_depths = np.arange(3, 9)[:, None]
+
+    def in_image(points):
+        x, y = points.T
+        return (x >= 0) & (x < width) & (y >= 0) & (y < height)
+
+    def find_port(origin, direction):
+        points = np.rint(origin + steps*direction).astype(int)
+        points = points[in_image(points)]
+        x, y = points.T
+        hits = np.flatnonzero(mask[y, x])
+        if not len(hits) or hits[0] == 0:
+            return None
+        stop = hits[0]
+        port = points[stop]
+        perpendicular = np.array([-direction[1], direction[0]])
+        wings = []
+        for side in (-1, 1):
+            wing = np.rint(port - head_depths*direction + side*perpendicular*1.8).astype(int)
+            wx, wy = wing[in_image(wing)].T
+            wings.append(int(ink[wy, wx].sum()))
+        node_id = nodes[mask[y[stop], x[stop]]-1]['id']
+        return node_id, port, distance[y[:stop], x[:stop]], min(wings)
+
+    arrows = {}
+    for x, y, end_x, end_y in segments.reshape(-1, 4):
+        direction = np.array([end_x-x, end_y-y], dtype=float)
+        direction /= np.linalg.norm(direction)
+        origin = np.array([(x+end_x)/2, (y+end_y)/2])
+        first, second = find_port(origin, -direction), find_port(origin, direction)
+        if first is None or second is None or first[0] == second[0]:
+            continue
+        coverage = float(np.mean(np.concatenate((first[2], second[2])) < 1.6))
+        strongest_head = max(first[3], second[3])
+        if coverage < .8 or strongest_head < 3 or abs(first[3] - second[3]) < 2:
+            continue
+        source, target = (first, second) if second[3] > first[3] else (second, first)
+        pair = source[0], target[0]
+        score = coverage, target[3]
+        if pair not in arrows or score > arrows[pair][0]:
+            arrows[pair] = score, [source[1].tolist(), target[1].tolist()]
+
+    edges = []
+    return_wires = []
+    ranked_arrows = sorted(arrows.items(), key=lambda entry: entry[1][0], reverse=True)
+    for (source, target), (_, route) in ranked_arrows:
+        if graph.has_edge(source, target):
+            # Two arrows must have separate ports; nearby Hough lines can
+            # otherwise report opposite directions on the very same stroke.
+            previous = graph.edges[source, target]['route']
+            if min(np.linalg.norm(np.subtract(a, b)) for a in route for b in previous) <= 10:
+                continue
+            return_wires.append({'from': source, 'to': target, 'route': route,
+                                 'flow_basis': 'arrowhead', 'detection': 'digital_straight_arrow'})
+            continue
+        graph.add_edge(source, target, route=route, detection='digital_straight_arrow')
+        edges.append({'from': source, 'to': target, 'route': route, 'direction': 'arrowhead',
+                      'flow_from': source, 'flow_to': target, 'flow_basis': 'arrowhead',
+                      'detection': 'digital_straight_arrow'})
+    graph.graph['return_wires'] = return_wires
+    return graph, edges

@@ -24,6 +24,7 @@ MODES = {
     'ruled_hybrid': dict(remove_rules=True, hybrid_strokes=True),
     'adaptive_close': dict(adaptive=True, close_gaps=True),
     'digital_adaptive': dict(photo=False, adaptive=True),
+    'digital_straight': dict(photo=False, adaptive=True, digital_straight=True),
     'digital_upscaled': dict(photo=False, adaptive=True, close_gaps=True,
                              digital_upscale=2),
 }
@@ -62,9 +63,12 @@ def compare_image(image_path: Path, output_parent: Path, *, modes=None,
             np.mean(cv2.cvtColor(image,cv2.COLOR_BGR2GRAY)>=245)<.9 or
             np.mean(cv2.cvtColor(image,cv2.COLOR_BGR2HSV)[:,:,1]<20)<.95):
         selected.remove('digital_adaptive')
+        selected.remove('digital_straight')
         selected.remove('digital_upscaled')
     if modes is None and min(image.shape[:2]) >= 600 and 'digital_upscaled' in selected:
         selected.remove('digital_upscaled')
+    if modes is None and min(image.shape[:2]) < 600 and 'digital_straight' in selected:
+        selected.remove('digital_straight')
     if not selected or len(selected) != len(set(selected)) or any(name not in MODES for name in selected):
         raise ValueError('Danh sách chế độ không hợp lệ hoặc bị lặp.')
     # Fail before creating an output directory for an unreadable source.
@@ -73,7 +77,13 @@ def compare_image(image_path: Path, output_parent: Path, *, modes=None,
     output = output_parent / f'{image_path.stem}_{stamp}_{uuid.uuid4().hex[:8]}'
     output.mkdir(parents=True, exist_ok=False)
     rows = []
+    eligible_rows = []
     for name in selected:
+        native = None
+        if modes is None and name == 'digital_straight':
+            native = next(row for row in rows if row['mode'] == 'digital_adaptive')
+            if native['connected'] and native['flow_complete']:
+                continue
         folder = output / name
         row = dict(mode=name, status='error', node_count=None, edge_count=None,
                    return_wire_count=None,
@@ -103,13 +113,18 @@ def compare_image(image_path: Path, output_parent: Path, *, modes=None,
                        ruled_paper=photo.get('ruled_paper'),
                        possibly_blurred=photo.get('possibly_blurred'),
                        warnings=summary['warnings'])
+            if native and native['status'] == 'ok' and row['edge_count'] < native['edge_count']:
+                row['warnings'] = [*row['warnings'],
+                                   'Dò đoạn thẳng giữ được ít cặp nối hơn chế độ ảnh số ban đầu.']
+            else:
+                eligible_rows.append(row)
         except Exception as exc:
             row['error'] = str(exc)
         rows.append(row)
         print(f'{name}: {row["status"]}' +
               (f' ({row["node_count"]} nút, {row["edge_count"]} cạnh)' if row['status'] == 'ok' else ''))
-    review_first, selection_reason = suggest_review_first(rows)
-    report = dict(image=str(image_path.resolve()), modes=selected,
+    review_first, selection_reason = suggest_review_first(eligible_rows)
+    report = dict(image=str(image_path.resolve()), modes=[row['mode'] for row in rows],
                   note='Các chế độ là phương án để đối chiếu; số nút/cạnh và quy tắc luồng không chứng minh độ chính xác. Muốn đo đúng sai phải gán nhãn ảnh mới rồi dùng evaluate.py.',
                   review_first=review_first, selection_reason=selection_reason,
                   results=rows)

@@ -15,6 +15,19 @@ from vlm_recognize import derive_symbol_graph
 
 
 class AutoRecognitionTests(unittest.TestCase):
+    def test_digital_arrows_cross_label_gaps_and_preserve_both_directions(self):
+        dataset = Path(__file__).parent / 'datasets/digital_labeled_arrows'
+        with tempfile.TemporaryDirectory() as temp:
+            folder, decision = recognize_auto(
+                dataset / 'anhw5.webp', Path(temp) / 'result', use_model=False,
+                labels=dataset / 'labels.json')
+            result = json.loads((folder / decision['result']).read_text())
+        self.assertEqual(decision['mode'], 'digital_straight')
+        self.assertTrue(decision['evaluation_summary']['exact'])
+        self.assertTrue(decision['evaluation_summary']['flow']['direction_exact'])
+        self.assertEqual(result['summary']['flow_hypothesis']['visual_edge_count'], 13)
+        self.assertEqual(len(result['return_wires']), 1)
+
     def test_small_digital_diagram_follows_shared_wire_to_end(self):
         dataset = Path(__file__).parent / 'datasets/digital_small'
         with tempfile.TemporaryDirectory() as temp:

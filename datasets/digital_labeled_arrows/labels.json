@@ -1,0 +1,215 @@
+{
+  "description": "Nhãn kiểm tra từ ảnh gốc. Chữ nhật bo góc thuộc nhóm rectangle.",
+  "samples": [
+    {
+      "image": "anhw5.webp",
+      "size": [
+        1169,
+        827
+      ],
+      "labeled": true,
+      "nodes": [
+        {
+          "id": 0,
+          "shape": "rectangle",
+          "center": [
+            385,
+            158
+          ]
+        },
+        {
+          "id": 1,
+          "shape": "rectangle",
+          "center": [
+            965,
+            238
+          ]
+        },
+        {
+          "id": 2,
+          "shape": "oval",
+          "center": [
+            205,
+            298
+          ]
+        },
+        {
+          "id": 3,
+          "shape": "diamond",
+          "center": [
+            385,
+            298
+          ]
+        },
+        {
+          "id": 4,
+          "shape": "diamond",
+          "center": [
+            585,
+            298
+          ]
+        },
+        {
+          "id": 5,
+          "shape": "diamond",
+          "center": [
+            775,
+            298
+          ]
+        },
+        {
+          "id": 6,
+          "shape": "rectangle",
+          "center": [
+            965,
+            348
+          ]
+        },
+        {
+          "id": 7,
+          "shape": "rectangle",
+          "center": [
+            315,
+            498
+          ]
+        },
+        {
+          "id": 8,
+          "shape": "diamond",
+          "center": [
+            585,
+            498
+          ]
+        },
+        {
+          "id": 9,
+          "shape": "oval",
+          "center": [
+            775,
+            498
+          ]
+        },
+        {
+          "id": 10,
+          "shape": "rectangle",
+          "center": [
+            385,
+            618
+          ]
+        },
+        {
+          "id": 11,
+          "shape": "rectangle",
+          "center": [
+            585,
+            658
+          ]
+        }
+      ],
+      "edges": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          11
+        ]
+      ],
+      "flow_edges": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          11
+        ]
+      ]
+    }
+  ]
+}

@@ -17,7 +17,7 @@ from graph_analysis import analyze_graph, analyze_directions, check_simple_flowc
 from image_io import read_image, write_image
 from report_html import write_report
 from direction import orient_edges, infer_routed_flow
-from digital_routes import trace_digital_routes
+from digital_routes import trace_digital_routes, trace_straight_arrows
 from open_strokes import detect_open_stroke_nodes, trace_open_stroke_edges, trace_outer_left_returns, trace_outer_right_returns, trace_inner_left_returns, trace_parallel_decision_return, trace_filled_box_left_returns, trace_bottom_bus_returns, align_open_stroke_centers, supplement_open_rectangles, refine_handdrawn_edges, refine_blue_ink_nodes, refine_open_ellipses
 from photo import prepare_photo,draw_page_selection,orient_and_crop
 from er_graph import prune_basic_er_edges
@@ -408,7 +408,7 @@ def run(input_path: Path, output_dir: Path, *, quiet: bool = False, uml: bool = 
         auto_preprocess: bool = False,
         rotate: int = 0, crop: tuple[int, int, int, int] | None = None,
         er_basic_structure: bool = False, blue_ink: bool = False,
-        blue_ink_saturation: int = 14, digital_upscale: int = 1) -> dict:
+        blue_ink_saturation: int = 14, digital_upscale: int = 1, digital_straight: bool = False) -> dict:
     if sum((uml, er, graph_mode)) > 1:
         raise ValueError('Chỉ chọn một chế độ ký hiệu: --uml, --er hoặc --graph.')
     if infer_topology and not uml:
@@ -482,6 +482,8 @@ def run(input_path: Path, output_dir: Path, *, quiet: bool = False, uml: bool = 
                                                 blue_ink=blue_ink,
                                                 weak_top_oval=photo_info.get('blue_ink_top_oval_proposal') if photo_info else None,
                                                 auto_preprocess=auto_preprocess)
+    if digital_straight:
+        graph, edges = trace_straight_arrows(image, nodes)
     if digital_upscale == 2:
         def shrink(point):
             return [round(value / 2) for value in point]
@@ -531,6 +533,8 @@ def run(input_path: Path, output_dir: Path, *, quiet: bool = False, uml: bool = 
     processing_ms = round((perf_counter() - started) * 1000, 2)
     summary = analyze_graph(graph)
     return_wires = graph.graph.get('return_wires', [])
+    visible_returns = [dict(wire, direction='arrowhead') for wire in return_wires
+                       if wire.get('flow_basis') == 'arrowhead']
     summary['return_wire_count'] = len(return_wires)
     edge_instances=detect_edge_instances(nodes,binary) if graph_mode else None
     if graph_mode:
@@ -565,8 +569,8 @@ def run(input_path: Path, output_dir: Path, *, quiet: bool = False, uml: bool = 
         summary['warnings'].append('Phát hiện rất ít ký hiệu trên ảnh rời rạc; với sơ đồ viết tay nét mảnh, hãy thử --adaptive --close-gaps và kiểm tra lại detected.png.')
     if auto_info['requested'] and auto_info['selected'] == 'adaptive_close_gaps':
         summary['warnings'].append('Tự chọn ngưỡng thích nghi và nối khe hở vì đồ thị Otsu rời rạc; hãy kiểm tra detected.png trước khi dùng kết quả.')
-    summary['arrowhead_edges'] = sum(edge['direction'] == 'arrowhead' for edge in edges)
-    summary['unknown_direction_edges'] = len(edges) - summary['arrowhead_edges']
+    summary['arrowhead_edges'] = sum(edge['direction'] == 'arrowhead' for edge in edges) + len(visible_returns)
+    summary['unknown_direction_edges'] = len(edges) + len(visible_returns) - summary['arrowhead_edges']
     summary['topology_inferred_edges'] = sum(edge.get('direction_basis') == 'graph_topology' for edge in edges)
     direction_conflicts = [dict(visual_from=edge['from'],visual_to=edge['to'],
                                 inferred_from=edge['inferred_from'],
@@ -578,7 +582,7 @@ def run(input_path: Path, output_dir: Path, *, quiet: bool = False, uml: bool = 
     summary['topology_visual_conflicts'] = len(direction_conflicts)
     if direction_conflicts:
         summary['warnings'].append('Có hướng đầu mũi tên mâu thuẫn với hướng suy ra từ cấu trúc; hãy xem bảng cạnh cần kiểm tra.')
-    directed_graph, direction_summary = analyze_directions(graph.nodes(), edges)
+    directed_graph, direction_summary = analyze_directions(graph.nodes(), edges + visible_returns)
     summary.update({key: value for key, value in direction_summary.items() if key != 'known_direction_adjacency'})
     if not er:
         summary['flow_structure'] = check_simple_flowchart(graph, directed_graph, direction_summary['direction_complete'])
@@ -599,8 +603,8 @@ def run(input_path: Path, output_dir: Path, *, quiet: bool = False, uml: bool = 
             'end_nodes': [int(n) for n in flow_graph if flow_graph.out_degree(n) == 0
                           and flow_graph.in_degree(n) > 0] if complete_flow else None,
             'cycle_count': len(list(nx.simple_cycles(flow_graph))) if complete_flow else None,
-            'visual_edge_count': sum(edge.get('flow_basis') == 'arrowhead' for edge in edges),
-            'inferred_edge_count': sum(edge.get('flow_basis') == 'graph_topology' for edge in edges)+len(return_wires),
+            'visual_edge_count': sum(edge.get('flow_basis') == 'arrowhead' for edge in edges)+len(visible_returns),
+            'inferred_edge_count': sum(edge.get('flow_basis') == 'graph_topology' for edge in edges)+len(return_wires)-len(visible_returns),
             'conflict_edge_count': sum(edge.get('flow_basis') == 'conflict' for edge in edges),
             'edge_count': flow_graph.number_of_edges(),
             'adjacency': {str(n): sorted(int(v) for v in flow_graph.successors(n))
@@ -633,7 +637,8 @@ def run(input_path: Path, output_dir: Path, *, quiet: bool = False, uml: bool = 
             writer.writerow(["from", "to", "basis", "visual_direction"])
             writer.writerows((edge['flow_from'], edge['flow_to'], edge['flow_basis'],
                               edge['direction']) for edge in edges if 'flow_from' in edge)
-            writer.writerows((wire['from'],wire['to'],'graph_topology','unknown')
+            writer.writerows((wire['from'], wire['to'], wire.get('flow_basis', 'graph_topology'),
+                              'arrowhead' if wire.get('flow_basis') == 'arrowhead' else 'unknown')
                              for wire in return_wires)
     if er:
         with (output_dir / "nodes.csv").open("w", encoding="utf-8-sig", newline="") as stream:
@@ -672,8 +677,8 @@ def run(input_path: Path, output_dir: Path, *, quiet: bool = False, uml: bool = 
     write_image(output_dir / "connections.png", draw_connections(image, nodes, graph))
     if uml and infer_topology:
         display_edges = [*edges,*[dict(wire, flow_from=wire['from'],
-                                      flow_to=wire['to'],flow_basis='graph_topology',
-                                      direction='unknown') for wire in return_wires]]
+                                      flow_to=wire['to'],
+                                      flow_basis=wire.get('flow_basis', 'graph_topology')) for wire in return_wires]]
         write_image(output_dir / "directed_connections.png",
                     draw_direction_hypotheses(image, nodes, graph, display_edges))
     write_image(output_dir / "graph.png", draw_graph(graph))
@@ -709,7 +714,7 @@ def run(input_path: Path, output_dir: Path, *, quiet: bool = False, uml: bool = 
                 flow_export.add_edge(edge['flow_from'],edge['flow_to'],
                                      basis=edge['flow_basis'])
         for wire in return_wires:
-            flow_export.add_edge(wire['from'],wire['to'],basis='graph_topology')
+            flow_export.add_edge(wire['from'],wire['to'],basis=wire.get('flow_basis', 'graph_topology'))
         nx.write_graphml(flow_export, str(output_dir / 'flow_hypothesis.graphml'))
     if any('inferred_from' in edge for edge in edges):
         inferred_graph=nx.DiGraph()

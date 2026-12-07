@@ -408,9 +408,9 @@ def recognize_auto(image_path, output_dir=None, *, use_model=True, labels=None):
         except (ValueError,RuntimeError) as exc:
             model_error = str(exc)
     decision = choose_review_candidate(comparison,model_result)
-    if decision['backend']=='geometric' and decision['mode']=='digital_upscaled':
+    if decision['backend']=='geometric' and decision['mode'] in ('digital_upscaled', 'digital_straight'):
         selected=next(row for row in comparison['results']
-                      if row['mode']=='digital_upscaled')
+                      if row['mode']==decision['mode'])
         if selected['flow_status']!='passes_simple_rules':
             decision['status']='needs_manual_review'
             result_path = trial_dir / decision['mode'] / 'result.json'
@@ -515,7 +515,7 @@ def recognize_auto(image_path, output_dir=None, *, use_model=True, labels=None):
                 decision['directed_proposal_evaluation_summary']=flow_evaluation
     if labels is not None and decision['backend'] is not None:
         if decision['backend'] == 'geometric':
-            if decision['mode']=='digital_upscaled':
+            if decision['mode'] in ('digital_upscaled', 'digital_straight'):
                 geometric=json.loads((output_dir/decision['result']).read_text(encoding='utf-8'))
                 flow_edges = [{'from': edge['flow_from'], 'to': edge['flow_to']}
                               for edge in geometric['edges'] if 'flow_from' in edge]
