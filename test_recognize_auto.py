@@ -15,6 +15,20 @@ from vlm_recognize import derive_symbol_graph
 
 
 class AutoRecognitionTests(unittest.TestCase):
+    def test_screen_capture_keeps_second_decision_diamond(self):
+        image = Path(__file__).parent / 'datasets/digital_small/anhw4_screen_capture.png'
+        with tempfile.TemporaryDirectory() as temp:
+            folder, decision = recognize_auto(image, Path(temp) / 'result',
+                                              use_model=False)
+            result = json.loads((folder / decision['result']).read_text())
+        decisions = [node for node in result['nodes']
+                     if node['shape'] == 'diamond']
+        self.assertEqual(len(result['nodes']), 10)
+        self.assertEqual(len(decisions), 2)
+        self.assertTrue(any(abs(node['center'][0] - 568) < 10 and
+                            abs(node['center'][1] - 377) < 10
+                            for node in decisions))
+
     def test_native_chain_restores_symbol_missed_by_standard_mode(self):
         dataset = Path(__file__).parent / 'datasets/user_flowcharts'
         with tempfile.TemporaryDirectory() as temp:

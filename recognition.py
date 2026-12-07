@@ -322,7 +322,9 @@ def detect_uml_nodes(binary, gray=None):
             continue
         # Anti-aliased shadows turn four-corner outlines into many-vertex
         # contours. Their enclosed area still separates box and diamond.
-        if .45<=fill<=.62 and .8<=aspect<=1.9:
+        # A thin connector touching a diamond vertex trims the enclosed
+        # contour slightly; the screenshot variant of anhw4 has fill .435.
+        if .42<=fill<=.62 and .8<=aspect<=1.9:
             node['shape']='diamond'
         elif .76<=fill<=.86 and 1.2<=aspect<=2.2:
             node['shape']='rectangle'
