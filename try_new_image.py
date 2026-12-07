@@ -24,6 +24,8 @@ MODES = {
     'ruled_hybrid': dict(remove_rules=True, hybrid_strokes=True),
     'adaptive_close': dict(adaptive=True, close_gaps=True),
     'digital_adaptive': dict(photo=False, adaptive=True),
+    'digital_upscaled': dict(photo=False, adaptive=True, close_gaps=True,
+                             digital_upscale=2),
 }
 
 
@@ -60,6 +62,9 @@ def compare_image(image_path: Path, output_parent: Path, *, modes=None,
             np.mean(cv2.cvtColor(image,cv2.COLOR_BGR2GRAY)>=245)<.9 or
             np.mean(cv2.cvtColor(image,cv2.COLOR_BGR2HSV)[:,:,1]<20)<.95):
         selected.remove('digital_adaptive')
+        selected.remove('digital_upscaled')
+    if modes is None and min(image.shape[:2]) >= 600 and 'digital_upscaled' in selected:
+        selected.remove('digital_upscaled')
     if not selected or len(selected) != len(set(selected)) or any(name not in MODES for name in selected):
         raise ValueError('Danh sách chế độ không hợp lệ hoặc bị lặp.')
     # Fail before creating an output directory for an unreadable source.

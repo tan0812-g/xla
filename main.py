@@ -407,7 +407,7 @@ def run(input_path: Path, output_dir: Path, *, quiet: bool = False, uml: bool = 
         auto_preprocess: bool = False,
         rotate: int = 0, crop: tuple[int, int, int, int] | None = None,
         er_basic_structure: bool = False, blue_ink: bool = False,
-        blue_ink_saturation: int = 14) -> dict:
+        blue_ink_saturation: int = 14, digital_upscale: int = 1) -> dict:
     if sum((uml, er, graph_mode)) > 1:
         raise ValueError('Chỉ chọn một chế độ ký hiệu: --uml, --er hoặc --graph.')
     if infer_topology and not uml:
@@ -433,6 +433,11 @@ def run(input_path: Path, output_dir: Path, *, quiet: bool = False, uml: bool = 
     if node_hints_path is not None and (open_strokes or er or graph_mode or photo):
         raise ValueError('--node-hints chỉ dùng với ảnh gốc và chế độ sơ đồ khối.')
     image = read_image(input_path)
+    if digital_upscale not in (1, 2) or (digital_upscale != 1 and photo):
+        raise ValueError('Phóng to ảnh số chỉ hỗ trợ hệ số 2 và không dùng cùng --photo.')
+    original_image = image if digital_upscale == 2 else None
+    if digital_upscale == 2:
+        image = cv2.resize(image, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
     node_hints = None
     if node_hints_path is not None:
         data = json.loads(node_hints_path.read_text(encoding='utf-8'))
@@ -476,6 +481,25 @@ def run(input_path: Path, output_dir: Path, *, quiet: bool = False, uml: bool = 
                                                 blue_ink=blue_ink,
                                                 weak_top_oval=photo_info.get('blue_ink_top_oval_proposal') if photo_info else None,
                                                 auto_preprocess=auto_preprocess)
+    if digital_upscale == 2:
+        def shrink(point):
+            return [round(value / 2) for value in point]
+        for node in nodes:
+            node['bbox'] = shrink(node['bbox'])
+            node['center'] = shrink(node['center'])
+            graph.nodes[node['id']]['center'] = node['center']
+            if 'bbox' in graph.nodes[node['id']]:
+                graph.nodes[node['id']]['bbox'] = node['bbox']
+        for _, _, attrs in graph.edges(data=True):
+            if attrs.get('route'):
+                attrs['route'] = [shrink(point) for point in attrs['route']]
+        for edge in edges:
+            if edge.get('route'):
+                edge['route'] = [shrink(point) for point in edge['route']]
+        for wire in graph.graph.get('return_wires', []):
+            wire['route'] = [shrink(point) for point in wire['route']]
+        image = original_image
+        binary = cv2.resize(binary, image.shape[1::-1], interpolation=cv2.INTER_NEAREST)
     processing_ms = round((perf_counter() - started) * 1000, 2)
     summary = analyze_graph(graph)
     return_wires = graph.graph.get('return_wires', [])

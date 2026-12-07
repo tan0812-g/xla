@@ -369,6 +369,19 @@ def recognize_auto(image_path, output_dir=None, *, use_model=True, labels=None):
         comparison['review_first']=consensus['mode']
         comparison['selection_reason']=consensus['reason']
         comparison['digital_consensus']=True
+    if comparison.get('review_first') is None:
+        rows={row['mode']:row for row in comparison['results']}
+        enlarged=rows.get('digital_upscaled')
+        native=rows.get('digital_adaptive')
+        if (enlarged and native and enlarged['status']=='ok' and native['status']=='ok'
+                and enlarged['connected'] and enlarged['node_count']>=8
+                and enlarged['edge_count']>=enlarged['node_count']-1
+                and enlarged['node_count']==native['node_count']
+                and enlarged['edge_count']>native['edge_count']):
+            comparison['review_first']='digital_upscaled'
+            comparison['selection_reason']=(
+                'Ảnh số nhỏ: phóng to khi dò giữ đủ ký hiệu và tìm thêm đường nối. '
+                'Cần kiểm tra hướng và các điểm hợp nhánh.')
     background_check=check_colored_background(image_path,trial_dir,comparison)
     if background_check['status']=='outside_paper':
         comparison['review_first']=None
@@ -395,6 +408,12 @@ def recognize_auto(image_path, output_dir=None, *, use_model=True, labels=None):
         except (ValueError,RuntimeError) as exc:
             model_error = str(exc)
     decision = choose_review_candidate(comparison,model_result)
+    if decision['backend']=='geometric' and decision['mode']=='digital_upscaled':
+        selected=next(row for row in comparison['results']
+                      if row['mode']=='digital_upscaled')
+        if not selected['flow_complete']:
+            decision['status']='needs_manual_review'
+            decision['note']='Đã tìm được ký hiệu và đường nối; còn hướng hoặc điểm hợp nhánh cần kiểm tra.'
     if blue_selected and comparison.get('review_first') is None:
         decision={'backend':'blue_ink_geometry','mode':'blue_ink_graph',
                   'status':'candidate_review','node_count':blue_result['node_count'],
@@ -494,14 +513,22 @@ def recognize_auto(image_path, output_dir=None, *, use_model=True, labels=None):
                 decision['directed_proposal_evaluation_summary']=flow_evaluation
     if labels is not None and decision['backend'] is not None:
         if decision['backend'] == 'geometric':
-            from evaluate import evaluate
-            options=dict(MODES[decision['mode']])
-            use_photo=options.pop('photo',True)
-            report = evaluate(labels,output_dir/'evaluation',uml=True,photo=use_photo,
-                              infer_topology=True,only_images=[image_path.name],
-                              **options)
-            decision['evaluation'] = 'evaluation/report.json'
-            decision['evaluation_summary'] = report['summary']
+            if decision['mode']=='digital_upscaled':
+                geometric=json.loads((output_dir/decision['result']).read_text(encoding='utf-8'))
+                evaluation=evaluate_symbol_graph(geometric,labels,image_path)
+                (output_dir/'evaluation.json').write_text(
+                    json.dumps(evaluation,ensure_ascii=False,indent=2),encoding='utf-8')
+                decision['evaluation']='evaluation.json'
+                decision['evaluation_summary']=evaluation
+            else:
+                from evaluate import evaluate
+                options=dict(MODES[decision['mode']])
+                use_photo=options.pop('photo',True)
+                report = evaluate(labels,output_dir/'evaluation',uml=True,photo=use_photo,
+                                  infer_topology=True,only_images=[image_path.name],
+                                  **options)
+                decision['evaluation'] = 'evaluation/report.json'
+                decision['evaluation_summary'] = report['summary']
         else:
             symbol_graph=(blue_result if decision['backend']=='blue_ink_geometry'
                           else proposed if decision.get('edge_proposal')
