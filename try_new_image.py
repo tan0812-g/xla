@@ -76,7 +76,9 @@ def compare_image(image_path: Path, output_parent: Path, *, modes=None,
     if modes is None and (rotate or crop is not None or
             np.mean(cv2.cvtColor(image, cv2.COLOR_BGR2HSV)[:, :, 1] >= 55) < .04):
         selected.remove('digital_filled')
-    if modes is None and (rotate or crop is not None):
+    # Keep high-resolution photos on the existing photo pipeline, which
+    # resizes them before running the contour and stroke detectors.
+    if modes is None and (rotate or crop is not None or max(image.shape[:2]) > 1600):
         selected.remove('native_adaptive')
         selected.remove('native_open_strokes')
         selected.remove('native_standard')
@@ -129,7 +131,11 @@ def compare_image(image_path: Path, output_parent: Path, *, modes=None,
                        ruled_paper=photo.get('ruled_paper'),
                        possibly_blurred=photo.get('possibly_blurred'),
                        warnings=summary['warnings'])
-            if native and native['status'] == 'ok' and row['edge_count'] < native['edge_count']:
+            if (name.startswith('native_') and flow['status'] == 'issues'
+                    and result['nodes'] and all(node['shape'] == 'diamond' for node in result['nodes'])):
+                row['warnings'] = [*row['warnings'],
+                                   'Chỉ tìm được hình thoi và cấu trúc luồng còn thiếu các khối khác.']
+            elif native and native['status'] == 'ok' and row['edge_count'] < native['edge_count']:
                 row['warnings'] = [*row['warnings'],
                                    'Dò đoạn thẳng giữ được ít cặp nối hơn chế độ ảnh số ban đầu.']
             else:
