@@ -411,9 +411,9 @@ def recognize_auto(image_path, output_dir=None, *, use_model=True, labels=None):
     if decision['backend']=='geometric' and decision['mode']=='digital_upscaled':
         selected=next(row for row in comparison['results']
                       if row['mode']=='digital_upscaled')
-        if not selected['flow_complete']:
+        if selected['flow_status']!='passes_simple_rules':
             decision['status']='needs_manual_review'
-            decision['note']='Đã tìm được ký hiệu và đường nối; còn hướng hoặc điểm hợp nhánh cần kiểm tra.'
+            decision['note']='Đã tìm được ký hiệu và đường nối; còn cảnh báo về hướng, điểm hợp nhánh hoặc khối cuối thiếu đường ra.'
     if blue_selected and comparison.get('review_first') is None:
         decision={'backend':'blue_ink_geometry','mode':'blue_ink_graph',
                   'status':'candidate_review','node_count':blue_result['node_count'],

@@ -500,6 +500,32 @@ def run(input_path: Path, output_dir: Path, *, quiet: bool = False, uml: bool = 
             wire['route'] = [shrink(point) for point in wire['route']]
         image = original_image
         binary = cv2.resize(binary, image.shape[1::-1], interpolation=cv2.INTER_NEAREST)
+        if uml and infer_topology:
+            by_id = {node['id']: node for node in nodes}
+            for edge in edges:
+                first, second = by_id[edge['from']], by_id[edge['to']]
+                a, b = first['id'], second['id']
+                ax, ay = first['center']
+                bx, by = second['center']
+                overlap = max(0, min(first['bbox'][0]+first['bbox'][2],
+                                     second['bbox'][0]+second['bbox'][2]) -
+                                  max(first['bbox'][0], second['bbox'][0]))
+                pair = None
+                if overlap >= min(first['bbox'][2], second['bbox'][2])*.4 and abs(ay-by)>8:
+                    pair = (a,b) if ay<by else (b,a)
+                elif first['shape']=='diamond' and second['shape']!='diamond':
+                    pair = (a,b)
+                elif second['shape']=='diamond' and first['shape']!='diamond':
+                    pair = (b,a)
+                if pair is None:
+                    continue
+                if edge['direction']=='arrowhead' and (edge['from'],edge['to'])!=pair:
+                    edge['visual_direction']='conflicting_arrowhead'
+                    edge['direction']='unknown'
+                edge['flow_from'],edge['flow_to'] = pair
+                edge['flow_basis'] = ('arrowhead' if edge['direction']=='arrowhead' else
+                                      'graph_topology')
+                edge['inferred_from'],edge['inferred_to'] = pair
     processing_ms = round((perf_counter() - started) * 1000, 2)
     summary = analyze_graph(graph)
     return_wires = graph.graph.get('return_wires', [])
