@@ -4,6 +4,26 @@ import networkx as nx
 import numpy as np
 
 
+def mark_rounded_boxes(image, nodes, graph):
+    """Record rounded corners while preserving the rectangle shape label."""
+    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    for node in nodes:
+        if node['shape'] != 'rectangle':
+            continue
+        x, y, width, height = node['bbox']
+        if min(width, height) < 32:
+            continue
+        box = gray[y:y+height, x:x+width]
+        corners = (box, box[::-1], box[:, ::-1], box[::-1, ::-1])
+        # Require a pale corner, an inked curve just inside it, and ink
+        # continuing along both sides of the curve.
+        if all(corner[:3, :3].min() >= 215 and corner[:5, :5].min() < 160
+               and corner[:3, 5:16].min() < 160 and corner[5:16, :3].min() < 160
+               for corner in corners):
+            node['outline'] = 'rounded_rectangle'
+            graph.nodes[node['id']]['outline'] = node['outline']
+
+
 def trace_digital_routes(image, nodes, graph, edges):
     """Attach paths only when each segment follows visible ink outside the symbols."""
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)

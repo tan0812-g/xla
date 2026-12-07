@@ -27,7 +27,7 @@ Các lượt chạy bằng giao diện có thư mục kết quả riêng. Khi x�
 
 ### Ví dụ ảnh số có nhiều nhánh hồi tiếp
 
-Khi chế độ ảnh số chưa nối được đồ thị, chương trình có thể thử dò các đường thẳng qua khoảng trống do chữ trên cạnh. Trên `datasets/digital_labeled_arrows/anhw5.webp`, kết quả khớp 12 ký hiệu, 12 cặp nối và 13 mũi tên, gồm hai đường riêng có hướng ngược nhau giữa cùng hai khối. Chữ nhật bo góc được xếp vào nhóm chữ nhật.
+Khi chế độ ảnh số chưa nối được đồ thị, chương trình có thể thử dò các đường thẳng qua khoảng trống do chữ trên cạnh. Trên `datasets/digital_labeled_arrows/anhw5.webp`, kết quả khớp 12 ký hiệu, 12 cặp nối và 13 mũi tên, gồm hai đường riêng có hướng ngược nhau giữa cùng hai khối. Kết quả JSON giữ nhóm hình chữ nhật và ghi thuộc tính `outline` khi thấy viền bo góc. Bộ kiểm tra cấu trúc chấp nhận khối bo góc ở đầu hoặc cuối luồng làm ký hiệu bắt đầu hoặc kết thúc.
 
 Ảnh số nền trắng nhỏ được phóng to khi dò ký hiệu. Các đường gấp khúc được vẽ theo nét có trên ảnh. Khi chấm bằng nhãn đối chiếu từ ảnh gốc, `datasets/digital_small/anhw4.png` khớp 10 ký hiệu, 10 cặp nối và 10 hướng đi. Khối đóng chốt ở cuối ảnh không có đường ra nên báo cáo vẫn cảnh báo về cấu trúc lưu đồ. Đây là ảnh dùng để sửa thuật toán.
 

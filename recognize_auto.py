@@ -18,6 +18,7 @@ from vlm_recognize import draw_symbol_preview, evaluate_symbol_graph, recognize 
 
 
 AUTO_STATUS_LABELS = {
+    'flow_detected': 'Đã nhận dạng lưu đồ',
     'candidate_review': 'Ứng viên cần kiểm tra',
     'needs_manual_review': 'Cần xem lại nhận dạng',
     'structure_warning': 'Có cảnh báo cấu trúc lưu đồ',
@@ -418,14 +419,18 @@ def recognize_auto(image_path, output_dir=None, *, use_model=True, labels=None):
     if decision['backend']=='geometric' and decision['mode'] in ('digital_upscaled', 'digital_straight'):
         selected=next(row for row in comparison['results']
                       if row['mode']==decision['mode'])
-        if selected['flow_status']!='passes_simple_rules':
-            decision['status']='needs_manual_review'
-            result_path = trial_dir / decision['mode'] / 'result.json'
-            flow = json.loads(result_path.read_text(encoding='utf-8'))['summary']['flow_hypothesis']
+        result_path = trial_dir / decision['mode'] / 'result.json'
+        flow = json.loads(result_path.read_text(encoding='utf-8'))['summary']['flow_hypothesis']
+        all_arrows_visible = (flow['complete'] and
+                              flow['visual_edge_count'] == flow['edge_count'] and
+                              not flow['conflict_edge_count'])
+        if selected['flow_status'] == 'passes_simple_rules' and all_arrows_visible:
+            decision['status'] = 'flow_detected'
+            decision['note'] = 'Tất cả cung tìm được đều có dấu hiệu đầu mũi tên. Lưu đồ đạt các quy tắc cấu trúc cơ bản.'
+        elif selected['flow_status'] != 'passes_simple_rules':
+            decision['status'] = 'needs_manual_review'
             decision['flow_issues'] = flow['issues']
-            if (flow['status'] == 'issues' and flow['complete'] and
-                    flow['visual_edge_count'] == flow['edge_count'] and
-                    not flow['conflict_edge_count']):
+            if flow['status'] == 'issues' and all_arrows_visible:
                 decision['status'] = 'structure_warning'
                 decision['note'] = ('Các cung nhận dạng có dấu hiệu đầu mũi tên. '
                                     'Xem cảnh báo quy tắc lưu đồ trong báo cáo.')

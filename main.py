@@ -17,7 +17,7 @@ from graph_analysis import analyze_graph, analyze_directions, check_simple_flowc
 from image_io import read_image, write_image
 from report_html import write_report
 from direction import orient_edges, infer_routed_flow
-from digital_routes import trace_digital_routes, trace_straight_arrows
+from digital_routes import mark_rounded_boxes, trace_digital_routes, trace_straight_arrows
 from open_strokes import detect_open_stroke_nodes, trace_open_stroke_edges, trace_outer_left_returns, trace_outer_right_returns, trace_inner_left_returns, trace_parallel_decision_return, trace_filled_box_left_returns, trace_bottom_bus_returns, align_open_stroke_centers, supplement_open_rectangles, refine_handdrawn_edges, refine_blue_ink_nodes, refine_open_ellipses
 from photo import prepare_photo,draw_page_selection,orient_and_crop
 from er_graph import prune_basic_er_edges
@@ -530,6 +530,8 @@ def run(input_path: Path, output_dir: Path, *, quiet: bool = False, uml: bool = 
                 edge['flow_basis'] = ('arrowhead' if edge['direction']=='arrowhead' else
                                       'graph_topology')
                 edge['inferred_from'],edge['inferred_to'] = pair
+    if uml and (digital_upscale == 2 or digital_straight):
+        mark_rounded_boxes(image, nodes, graph)
     processing_ms = round((perf_counter() - started) * 1000, 2)
     summary = analyze_graph(graph)
     return_wires = graph.graph.get('return_wires', [])

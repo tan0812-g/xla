@@ -103,19 +103,22 @@ def check_simple_flowchart(graph, directed, direction_complete):
     issues = []
     starts = [node for node in directed if directed.in_degree(node) == 0 and directed.out_degree(node) > 0]
     ends = [node for node in directed if directed.out_degree(node) == 0 and directed.in_degree(node) > 0]
+    rounded_terminals = {node for node in starts + ends
+                         if graph.nodes[node].get('outline') == 'rounded_rectangle'}
     if len(starts) != 1:
         issues.append(f'Cần đúng một nút bắt đầu có đường ra; tìm thấy {len(starts)}.')
-    elif graph.nodes[starts[0]].get('shape') not in ('oval','start'):
-        issues.append(f'Nút bắt đầu {starts[0]} không phải oval hoặc ký hiệu start.')
+    elif (graph.nodes[starts[0]].get('shape') not in ('oval','start')
+          and starts[0] not in rounded_terminals):
+        issues.append(f'Nút bắt đầu {starts[0]} thiếu ký hiệu bắt đầu.')
     if not ends:
         issues.append('Không có nút kết thúc có đường vào.')
     for node in ends:
-        if graph.nodes[node].get('shape') not in ('oval','end'):
-            issues.append(f'Nút kết thúc {node} không phải oval hoặc ký hiệu end.')
+        if graph.nodes[node].get('shape') not in ('oval','end') and node not in rounded_terminals:
+            issues.append(f'Nút kết thúc {node} thiếu ký hiệu kết thúc.')
     for node, attrs in graph.nodes(data=True):
         shape = attrs.get('shape')
         outgoing = directed.out_degree(node)
-        if shape == 'rectangle' and outgoing != 1:
+        if shape == 'rectangle' and node not in rounded_terminals and outgoing != 1:
             issues.append(f'Khối xử lý {node} cần một đường ra; hiện có {outgoing}.')
         elif shape == 'diamond' and outgoing < 2:
             issues.append(f'Hình thoi {node} cần ít nhất hai nhánh ra; hiện có {outgoing}.')
