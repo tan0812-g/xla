@@ -27,7 +27,7 @@ Các lượt chạy bằng giao diện có thư mục kết quả riêng. Khi x�
 
 ### Ví dụ ảnh số có nhiều nhánh hồi tiếp
 
-Ảnh số nền trắng có kích thước nhỏ được thử thêm chế độ `digital_upscaled`: phóng to 2 lần khi dò, sau đó trả tọa độ về kích thước gốc. Với `datasets/digital_small/anhw4.png`, chế độ này tìm 10 ký hiệu và 10 cặp nối. Hướng đi suy theo bố cục được ghi riêng với đầu mũi tên nhìn thấy. Khối cuối bên phải của ảnh gốc không có đường ra, nên giao diện hiển thị **Cần xem lại thủ công**; kết quả chưa được coi là đúng hoàn toàn.
+Ảnh số nền trắng nhỏ được phóng to khi dò ký hiệu. Các đường gấp khúc được vẽ theo nét có trên ảnh. Khi chấm bằng nhãn đối chiếu từ ảnh gốc, `datasets/digital_small/anhw4.png` khớp 10 ký hiệu, 10 cặp nối và 10 hướng đi. Khối đóng chốt ở cuối ảnh không có đường ra nên báo cáo vẫn cảnh báo về cấu trúc lưu đồ. Đây là ảnh dùng để sửa thuật toán.
 
 ```sh
 python3 recognize_auto.py datasets/web_holdout_anhw2/anhw2.webp --labels datasets/web_holdout_anhw2/labels.json

@@ -409,7 +409,7 @@ def draw_symbol_preview(image, symbol_graph, footer_text='Model hypothesis; link
     return np.vstack((canvas,footer))
 
 
-def evaluate_symbol_graph(symbol_graph, labels_path, image_path):
+def evaluate_symbol_graph(symbol_graph, labels_path, image_path, *, flow_edges=None):
     """Compare located symbols and arcs with a pre-existing label file."""
     from evaluate import score, score_flow_edges, validate_dataset
     labels_path = Path(labels_path)
@@ -424,7 +424,8 @@ def evaluate_symbol_graph(symbol_graph, labels_path, image_path):
     edges = [(edge['from'],edge['to']) for edge in symbol_graph['edges']]
     result = score(symbol_graph['nodes'],edges,sample,tolerance)
     if 'flow_edges' in sample:
-        result['flow'] = score_flow_edges(symbol_graph['nodes'],symbol_graph['edges'],sample,tolerance)
+        predicted_flow = symbol_graph['edges'] if flow_edges is None else flow_edges
+        result['flow'] = score_flow_edges(symbol_graph['nodes'], predicted_flow, sample, tolerance)
     result['note'] = ('Điểm trên ảnh có nhãn này. Cần xem ảnh có từng được dùng chỉnh mô hình, '
                       'quy tắc hậu xử lý hoặc ngưỡng hay không trước khi gọi là phép thử độc lập.')
     return result

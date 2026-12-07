@@ -17,6 +17,7 @@ from graph_analysis import analyze_graph, analyze_directions, check_simple_flowc
 from image_io import read_image, write_image
 from report_html import write_report
 from direction import orient_edges, infer_routed_flow
+from digital_routes import trace_digital_routes
 from open_strokes import detect_open_stroke_nodes, trace_open_stroke_edges, trace_outer_left_returns, trace_outer_right_returns, trace_inner_left_returns, trace_parallel_decision_return, trace_filled_box_left_returns, trace_bottom_bus_returns, align_open_stroke_centers, supplement_open_rectangles, refine_handdrawn_edges, refine_blue_ink_nodes, refine_open_ellipses
 from photo import prepare_photo,draw_page_selection,orient_and_crop
 from er_graph import prune_basic_er_edges
@@ -501,6 +502,7 @@ def run(input_path: Path, output_dir: Path, *, quiet: bool = False, uml: bool = 
         image = original_image
         binary = cv2.resize(binary, image.shape[1::-1], interpolation=cv2.INTER_NEAREST)
         if uml and infer_topology:
+            trace_digital_routes(image, nodes, graph, edges)
             by_id = {node['id']: node for node in nodes}
             for edge in edges:
                 first, second = by_id[edge['from']], by_id[edge['to']]

@@ -15,6 +15,25 @@ from vlm_recognize import derive_symbol_graph
 
 
 class AutoRecognitionTests(unittest.TestCase):
+    def test_small_digital_diagram_follows_shared_wire_to_end(self):
+        dataset = Path(__file__).parent / 'datasets/digital_small'
+        with tempfile.TemporaryDirectory() as temp:
+            folder, decision = recognize_auto(
+                dataset / 'anhw4.png', Path(temp) / 'result', use_model=False,
+                labels=dataset / 'labels.json')
+            result = json.loads((folder / decision['result']).read_text())
+        evaluation = decision['evaluation_summary']
+        self.assertTrue(evaluation['exact'])
+        self.assertTrue(evaluation['flow']['direction_exact'])
+        branch = next(edge for edge in result['edges']
+                      if (edge.get('flow_from'), edge.get('flow_to')) == (5, 8))
+        route = branch['route']
+        if branch['from'] != 5:
+            route = route[::-1]
+        self.assertTrue(any(abs(x - 93) <= 2 and abs(y - 301) <= 2 for x, y in route))
+        self.assertTrue(any(abs(x - 93) <= 2 and abs(y - 431) <= 2 for x, y in route))
+        self.assertEqual(decision['status'], 'needs_manual_review')
+
     def test_clean_web_diagram_selects_digital_geometry(self):
         image=Path(__file__).parent/'datasets/web_holdout_anhw2/anhw2.webp'
         with tempfile.TemporaryDirectory() as temp:

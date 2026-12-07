@@ -413,7 +413,9 @@ def recognize_auto(image_path, output_dir=None, *, use_model=True, labels=None):
                       if row['mode']=='digital_upscaled')
         if selected['flow_status']!='passes_simple_rules':
             decision['status']='needs_manual_review'
-            decision['note']='Đã tìm được ký hiệu và đường nối; còn cảnh báo về hướng, điểm hợp nhánh hoặc khối cuối thiếu đường ra.'
+            result_path = trial_dir / decision['mode'] / 'result.json'
+            flow = json.loads(result_path.read_text(encoding='utf-8'))['summary']['flow_hypothesis']
+            decision['note'] = ' '.join(flow['issues'])
     if blue_selected and comparison.get('review_first') is None:
         decision={'backend':'blue_ink_geometry','mode':'blue_ink_graph',
                   'status':'candidate_review','node_count':blue_result['node_count'],
@@ -515,7 +517,10 @@ def recognize_auto(image_path, output_dir=None, *, use_model=True, labels=None):
         if decision['backend'] == 'geometric':
             if decision['mode']=='digital_upscaled':
                 geometric=json.loads((output_dir/decision['result']).read_text(encoding='utf-8'))
-                evaluation=evaluate_symbol_graph(geometric,labels,image_path)
+                flow_edges = [{'from': edge['flow_from'], 'to': edge['flow_to']}
+                              for edge in geometric['edges'] if 'flow_from' in edge]
+                flow_edges.extend(geometric['return_wires'])
+                evaluation=evaluate_symbol_graph(geometric,labels,image_path,flow_edges=flow_edges)
                 (output_dir/'evaluation.json').write_text(
                     json.dumps(evaluation,ensure_ascii=False,indent=2),encoding='utf-8')
                 decision['evaluation']='evaluation.json'

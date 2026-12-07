@@ -216,12 +216,13 @@ def draw_direction_hypotheses(image, nodes, graph, edges):
         segments = [(np.linalg.norm(np.subtract(b,a)),a,b)
                     for a,b in zip(points,points[1:])]
         length,a,b = max(segments,key=lambda item:item[0])
-        if length < 15:
+        if length < (8 if route else 15):
             continue
         direction = (np.asarray(b,dtype=float)-a)/length
         middle = (np.asarray(a,dtype=float)+b)/2
-        start = tuple(np.rint(middle-direction*14).astype(int))
-        end = tuple(np.rint(middle+direction*14).astype(int))
+        half_arrow = min(14, length*.4) if route else 14
+        start = tuple(np.rint(middle-direction*half_arrow).astype(int))
+        end = tuple(np.rint(middle+direction*half_arrow).astype(int))
         color = (0,150,0) if edge.get('flow_basis') == 'arrowhead' else (0,120,255)
         cv2.arrowedLine(canvas,start,end,color,3,cv2.LINE_AA,tipLength=.45)
     footer = np.full((52,canvas.shape[1],3),255,np.uint8)
