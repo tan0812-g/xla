@@ -21,6 +21,26 @@ from image_io import read_image
 from recognize_auto import AUTO_STATUS_LABELS, recognize_auto
 
 
+def auto_binary_image(output, decision):
+    """Locate the selected binary mask, or a clearly labeled CV trial mask."""
+    output = Path(output)
+    if decision.get('backend') == 'geometric' and decision.get('result'):
+        selected = (output / decision['result']).parent / 'binary.png'
+        if selected.is_file():
+            return selected, 'Ảnh nhị phân của phương án hình học đang hiển thị.'
+    comparison = decision.get('comparison')
+    if comparison:
+        trials = (output / comparison).parent
+        for mode in ('standard', 'adaptive_close', 'open_strokes'):
+            candidate = trials / mode / 'binary.png'
+            if candidate.is_file():
+                return candidate, (
+                    f'Ảnh nhị phân tham khảo từ chế độ {mode}. '
+                    'Phương án đang hiển thị có thể dùng cách xử lý khác hoặc dùng ảnh gốc.'
+                )
+    return None, 'Chưa có ảnh nhị phân cho lượt nhận dạng này.'
+
+
 class Application:
     def __init__(self, root):
         self.root = root
@@ -71,6 +91,10 @@ class Application:
         for key, title in [('original','Ảnh gốc'), ('proposal','Kết quả ảnh mới'), ('detected','Ký hiệu'), ('connections','Đường nối'), ('graph','Đồ thị'), ('binary','Ảnh nhị phân')]:
             frame = ttk.Frame(self.tabs)
             self.tabs.add(frame, text=title)
+            if key == 'binary':
+                self.binary_note = tk.StringVar(value='Chạy nhận dạng để xem ảnh nhị phân.')
+                ttk.Label(frame, textvariable=self.binary_note, padding=8,
+                          wraplength=1000).pack(fill='x')
             label = ttk.Label(frame, anchor='center')
             label.pack(expand=True, fill='both')
             self.views[key] = label
@@ -162,6 +186,7 @@ class Application:
         for key in ('proposal','detected','connections','graph','binary'):
             self.views[key].configure(image='')
             self.images.pop(key, None)
+        self.binary_note.set('Chạy nhận dạng để xem ảnh nhị phân.')
         self.clear_matrix()
         self.result_path.set('')
         self.report_file = None
@@ -335,6 +360,7 @@ class Application:
         self.images.pop('proposal', None)
         for key in ('detected','connections','graph','binary'):
             self.show_image(key, output/f'{key}.png')
+        self.binary_note.set('Ảnh nhị phân của kết quả cơ bản đang hiển thị.')
         s = result['summary']
         self.show_matrix(result)
         names = {'linear':'Tuyến tính', 'branching_layout':'Phân nhánh theo bố cục', 'decision_layout':'Điều kiện (hình thoi)', 'branching_top_down':'Phân nhánh theo bố cục', 'decision_top_down':'Điều kiện (hình thoi)', 'empty':'Không tìm thấy ký hiệu', 'disconnected':'Các thành phần rời nhau', 'single_symbol':'Một ký hiệu', 'tree':'Cấu trúc cây', 'undirected_cycle':'Có chu trình vô hướng'}
@@ -354,6 +380,19 @@ class Application:
             self.views[key].configure(image='')
             self.images.pop(key, None)
         self.clear_matrix()
+        if decision.get('backend') == 'geometric' and decision.get('result'):
+            result_folder = (output / decision['result']).parent
+            for key in ('detected', 'connections', 'graph'):
+                path = result_folder / f'{key}.png'
+                if path.is_file():
+                    self.show_image(key, path)
+            result_file = output / decision['result']
+            if result_file.is_file():
+                self.show_matrix(json.loads(result_file.read_text(encoding='utf-8')))
+        binary_path, binary_note = auto_binary_image(output, decision)
+        self.binary_note.set(binary_note)
+        if binary_path is not None:
+            self.show_image('binary', binary_path)
         preview = decision.get('preview')
         if preview:
             self.show_image('proposal', output/preview)
