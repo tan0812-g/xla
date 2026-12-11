@@ -88,6 +88,13 @@ class Application:
         self.tabs = ttk.Notebook(root)
         self.tabs.pack(fill='both', expand=True, padx=12)
         self.views = {}
+        self.empty_view_notes = {
+            'proposal': 'Chọn ảnh rồi bấm “Nhận dạng ảnh mới” để xem kết quả đề xuất.',
+            'detected': 'Chưa có ảnh ký hiệu. Hãy chạy nhận dạng trước.',
+            'connections': 'Chưa có ảnh đường nối. Hãy chạy nhận dạng trước.',
+            'graph': 'Chưa có ảnh đồ thị. Hãy chạy nhận dạng trước.',
+            'binary': 'Chưa có ảnh nhị phân. Hãy chạy nhận dạng trước.',
+        }
         for key, title in [('original','Ảnh gốc'), ('proposal','Kết quả ảnh mới'), ('detected','Ký hiệu'), ('connections','Đường nối'), ('graph','Đồ thị'), ('binary','Ảnh nhị phân')]:
             frame = ttk.Frame(self.tabs)
             self.tabs.add(frame, text=title)
@@ -95,12 +102,15 @@ class Application:
                 self.binary_note = tk.StringVar(value='Chạy nhận dạng để xem ảnh nhị phân.')
                 ttk.Label(frame, textvariable=self.binary_note, padding=8,
                           wraplength=1000).pack(fill='x')
-            label = ttk.Label(frame, anchor='center')
+            label = ttk.Label(frame, anchor='center', text=self.empty_view_notes.get(key, ''),
+                              wraplength=900, justify='center')
             label.pack(expand=True, fill='both')
             self.views[key] = label
         self.matrix_tab = ttk.Frame(self.tabs)
         self.tabs.add(self.matrix_tab, text='Ma trận kề')
         ttk.Label(self.matrix_tab, text='1: có cạnh nối; 0: không có cạnh. Đồ thị hiện là vô hướng.', padding=10).pack(fill='x')
+        self.matrix_note = tk.StringVar(value='Chưa có ma trận kề. Hãy chạy nhận dạng trước.')
+        ttk.Label(self.matrix_tab, textvariable=self.matrix_note, padding=8).pack(fill='x')
         matrix_frame = ttk.Frame(self.matrix_tab)
         matrix_frame.pack(fill='both', expand=True)
         self.matrix = ttk.Treeview(matrix_frame, show='headings')
@@ -160,7 +170,11 @@ class Application:
         if not ok:
             raise ValueError('Không tạo được ảnh xem trước.')
         self.images[key] = tk.PhotoImage(data=base64.b64encode(png.tobytes()).decode('ascii'))
-        self.views[key].configure(image=self.images[key])
+        self.views[key].configure(image=self.images[key], text='')
+
+    def clear_view(self, key, note=None):
+        self.views[key].configure(image='', text=note or self.empty_view_notes[key])
+        self.images.pop(key, None)
 
     def choose(self):
         selected = filedialog.askopenfilename(title='Chọn ảnh sơ đồ', filetypes=[('Ảnh','*.png *.jpg *.jpeg *.webp *.heic *.heif *.bmp *.tif *.tiff'), ('Tất cả','*')])
@@ -184,8 +198,7 @@ class Application:
         self.path = Path(selected)
         self.filename.set(str(self.path))
         for key in ('proposal','detected','connections','graph','binary'):
-            self.views[key].configure(image='')
-            self.images.pop(key, None)
+            self.clear_view(key)
         self.binary_note.set('Chạy nhận dạng để xem ảnh nhị phân.')
         self.clear_matrix()
         self.result_path.set('')
@@ -356,8 +369,7 @@ class Application:
             messagebox.showerror('Không mở được kết quả', str(exc))
 
     def display_single(self, output, result):
-        self.views['proposal'].configure(image='')
-        self.images.pop('proposal', None)
+        self.clear_view('proposal', 'Lượt này chạy “Sơ đồ cơ bản”. Kết quả nằm ở các tab Ký hiệu, Đường nối và Đồ thị.')
         for key in ('detected','connections','graph','binary'):
             self.show_image(key, output/f'{key}.png')
         self.binary_note.set('Ảnh nhị phân của kết quả cơ bản đang hiển thị.')
@@ -376,11 +388,14 @@ class Application:
         self.tabs.select(self.views['graph'].master)
 
     def display_auto(self, output, decision):
+        backend = decision.get('backend')
         for key in ('detected','connections','graph','binary'):
-            self.views[key].configure(image='')
-            self.images.pop(key, None)
+            note = ('Phương án nhận dạng này không tạo ảnh riêng cho tab này. '
+                    'Xem “Kết quả ảnh mới” và “Mở báo cáo” để kiểm tra kết quả.')
+            self.clear_view(key, note)
         self.clear_matrix()
-        if decision.get('backend') == 'geometric' and decision.get('result'):
+        self.matrix_note.set('Phương án nhận dạng này chưa có ma trận kề trong giao diện. Xem báo cáo để kiểm tra các cạnh.')
+        if backend == 'geometric' and decision.get('result'):
             result_folder = (output / decision['result']).parent
             for key in ('detected', 'connections', 'graph'):
                 path = result_folder / f'{key}.png'
@@ -393,13 +408,14 @@ class Application:
         self.binary_note.set(binary_note)
         if binary_path is not None:
             self.show_image('binary', binary_path)
+        else:
+            self.clear_view('binary', binary_note)
         preview = decision.get('preview')
         if preview:
             self.show_image('proposal', output/preview)
             self.tabs.select(self.views['proposal'].master)
         else:
-            self.views['proposal'].configure(image='')
-            self.images.pop('proposal', None)
+            self.clear_view('proposal', 'Lượt nhận dạng này chưa tạo được ảnh kết quả. Xem “Mở báo cáo” để biết lý do.')
             self.tabs.select(self.views['original'].master)
         status = AUTO_STATUS_LABELS.get(decision.get('status'), 'Chưa rõ')
         backend = {'geometric':'Hình học', 'local_model':'Mô hình cục bộ',
@@ -420,9 +436,11 @@ class Application:
         for item in self.matrix.get_children():
             self.matrix.delete(item)
         self.matrix.configure(columns=())
+        self.matrix_note.set('Chưa có ma trận kề. Hãy chạy nhận dạng trước.')
 
     def show_matrix(self, result):
         self.clear_matrix()
+        self.matrix_note.set('Ma trận kề của đồ thị đang hiển thị.')
         ids = sorted(int(node['id']) for node in result['nodes'])
         columns = ('id', *(f'n{node_id}' for node_id in ids))
         self.matrix.configure(columns=columns)
